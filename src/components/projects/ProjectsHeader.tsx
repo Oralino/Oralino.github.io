@@ -37,6 +37,7 @@ export default function ProjectsHeader({
             key={item.id}
             href={`#${item.id}`}
             className={activeSectionId === item.id ? 'active' : undefined}
+            aria-current={activeSectionId === item.id ? 'location' : undefined}
             onClick={(e) => {
               e.preventDefault()
               onScrollToDeck(item.deckIndex)

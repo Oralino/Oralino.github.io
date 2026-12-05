@@ -1046,10 +1046,12 @@
     display: none;
   }
 
+  /* minmax(0, 1fr): a plain 1fr column never shrinks below its content, so long titles
+     (GRADPATH AI at 30px) pushed the card past a 320px screen */
   .projects-page .posters,
   .projects-page .cards,
   .projects-page .feature {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .projects-page .feature .body {
@@ -1081,6 +1083,18 @@
 
   .projects-page .ledger .go {
     display: none;
+  }
+}
+
+/* Small phones (320 to 480px): tighter featured card so the title and copy fit */
+@media (max-width: 480px) {
+  .projects-page .feature .body {
+    padding: 22px 18px;
+  }
+
+  .projects-page .feature h3 {
+    font-size: 24px;
+    overflow-wrap: anywhere;
   }
 }
 

@@ -4,9 +4,10 @@
   --bg: #e2dac4;
   --bg2: #d2c9b0;
   --ink: #26231e;
-  --muted: #655e50;
-  --red: #a63a2b;
+  --muted: #574f42;
+  --red: #933226;
   --gold: #b08538;
+  --focus: #7a5a1c;
   --line: #aba28b;
   --shade: #26231e;
 }
@@ -63,6 +64,13 @@
   padding: 8px 14px;
   font-size: 15px;
   font-weight: 700;
+}
+
+/* The page h1, styled exactly like the HUD text around it */
+.map-ui .hud.title .hud-h1 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
 }
 
 .map-ui .hud.title small {

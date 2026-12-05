@@ -12,12 +12,12 @@ Owner-only items are marked **(owner)**.
 
 ## Next
 
-- [ ] Accessibility and responsive pass (keyboard, focus, contrast, reduced motion, 320px width)
 - [ ] Deploy workflow: bump `actions/configure-pages` / `upload-pages-artifact` when Node 24 versions ship
       (GitHub warns their Node 20 runtime is deprecated)
 
 ## Done
 
+- [x] Accessibility and 320px pass: featured card no longer overflows at 320px; 24px back links; WCAG AA contrast for Paper muted/red and Dark red, new `--focus` token (3:1 focus ring in Paper); skip-to-content link and focus moved to `<main>` on navigation; map h1, canvas `role=img`, a single status region for the interact prompt; MapDialog Back keeps focus in the dialog; named folio rail links and `aria-current` on section links
 - [x] Social preview (`public/og-image.png`, 1200 x 630, Open Graph + Twitter tags) and `public/apple-touch-icon.png` (180 x 180), both rendered from the map engine
 - [x] Map touch controls: interact prompt moved above the joystick and action button on narrow touch screens; `[F]` hint hidden on touch
 - [x] **Two-mode interactive map and archive redesign**: interactive overgrown-ruins pixel map at `/` (`1320 x 980` overworld, constant zoom, 4 enterable area interiors with 8-colour wall portraits, `14 x 18` wanderer + companion relic, accessible `MapDialog`), archival dossier projects showcase at `/projects` (Dark/Paper themes, Libre Franklin / Courier Prime / Silkscreen fonts, portrait cameo under handle Oralino, stacked book card-deck shuffle-swap across 5 areas, folio rail, iris wipe), restyled detail (`/projects/:slug`) and 404 (`*`) pages, and updated `DESIGN.md`, `CLAUDE.md`, `CONTENT.md`
