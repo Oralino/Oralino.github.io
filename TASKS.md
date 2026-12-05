@@ -19,6 +19,7 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] GradPath AI added as a personal project (public repo, 6 owner screenshots from its private/portfolio-screenshots)
 - [x] PowerTray: owner's in-game PiP shot (a game in PiP over AION 2) added as the last, full-width image
 - [x] New screenshots for PowerTray v1.5.0 (7, Open windows page left out: it shows the owner's
       real windows) and Daeva Kit v2.0.1 (13: app pages plus in-game overlays; real city on the Weather

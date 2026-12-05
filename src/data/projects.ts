@@ -21,6 +21,12 @@ import daevaWorldMap from '../assets/projects/daeva-kit/world-map-page.webp'
 import daevaSettings from '../assets/projects/daeva-kit/settings-page.webp'
 import daevaUpdates from '../assets/projects/daeva-kit/updates-page.webp'
 import engineMain from '../assets/projects/engine-optimizer/main-window.webp'
+import gradpathAsk from '../assets/projects/gradpath-ai/ask-page.webp'
+import gradpathSearch from '../assets/projects/gradpath-ai/search-sources.webp'
+import gradpathAnswer from '../assets/projects/gradpath-ai/ask-answer.webp'
+import gradpathProgress from '../assets/projects/gradpath-ai/plan-progress.webp'
+import gradpathRoadmap from '../assets/projects/gradpath-ai/plan-roadmap.webp'
+import gradpathProfile from '../assets/projects/gradpath-ai/profile-page.webp'
 import ilvlDashboard from '../assets/projects/ilvl-upgrade-odds/dashboard.webp'
 import lolRoc from '../assets/projects/lol-win-predictor/roc-comparison.webp'
 import magicResults from '../assets/projects/magic-gamma-classifier/results.webp'
@@ -50,6 +56,80 @@ import tlStatDefVsCrit from '../assets/projects/tl-stat-calculator/def-vs-crit.w
 
 export const projects: Project[] = [
   // Personal projects
+  {
+    slug: 'gradpath-ai',
+    name: 'GradPath AI',
+    category: 'personal',
+    summary:
+      'Adaptive RAG and LangGraph app that turns a job posting and a profile into a cited preparation roadmap for new graduates.',
+    overview:
+      "An AI career-preparation app for new graduates. Give it a job description and your profile, and it builds an evidence-backed preparation roadmap: the role's requirements, a skills-gap analysis with confidence levels, prioritised learning steps with cited resources, and practice questions. A router sends focused questions through a single retrieval-and-generation pass and multi-step requests through a LangGraph agentic workflow; both share one retrieval service and are measured with a labelled evaluation set.",
+    tech: [
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'LangChain',
+      'Claude',
+      'Qdrant',
+      'Next.js',
+      'Tailwind CSS',
+      'Docker',
+    ],
+    repoUrl: 'https://github.com/Oralino/gradpath-ai',
+    features: [
+      'Adaptive RAG: a rules-first router sends a question to a cited answer, or a job posting plus a profile to the full planning workflow, and says "not covered" when the sources do not answer it',
+      'LangGraph workflow that reads the posting and profile, searches the knowledge base, compares requirements with the profile and writes a skills gap, a roadmap and interview questions, then checks the plan; it runs in the background with live stage progress',
+      'Search over curated sources with Voyage AI embeddings in Qdrant, with no model call, so it works without a key',
+      'Bring your own model: your Anthropic API key, or Ollama and llama.cpp running on your own computer through the browser; keys are never stored or logged',
+      'Profiles stay in your browser and can be filled from a PDF or DOCX resume',
+      'Deployed on free tiers (Vercel, Render, Qdrant Cloud) with GitHub sign-in, rate limits, a nonce-based CSP, and CI that runs tests, builds the image and scans it with Trivy',
+    ],
+    images: [
+      {
+        src: gradpathAsk,
+        width: 1600,
+        height: 1000,
+        alt: 'GradPath Ask page in dark mode with a question box, three example questions about PostgreSQL indexes, idempotent endpoints and Next.js components, and job posting and profile options',
+        caption:
+          'Ask a question, or add a job posting and profile for a full plan',
+      },
+      {
+        src: gradpathSearch,
+        width: 1600,
+        height: 1000,
+        alt: 'Search the sources page showing four passages from the Azure REST API Guidelines for the question "What makes an API endpoint idempotent?"',
+        caption: 'Source search with no model call',
+      },
+      {
+        src: gradpathAnswer,
+        width: 1100,
+        height: 1538,
+        alt: 'GradPath answering a question about multicolumn indexes in PostgreSQL with a "From the knowledge base" badge, a bulleted answer per index type and a link to the PostgreSQL docs as its source',
+        caption: 'A cited answer from a model running on the same computer',
+      },
+      {
+        src: gradpathProgress,
+        width: 1100,
+        height: 1137,
+        alt: 'Preparing your plan screen with a 2:08 timer and a checklist where the job posting, profile, knowledge base search and comparison steps are done and the roadmap and interview questions steps are running',
+        caption: 'A plan run with live stage progress',
+      },
+      {
+        src: gradpathRoadmap,
+        width: 1100,
+        height: 1558,
+        alt: 'Roadmap section estimating about 36 hours, with step 1, REST API design and HTTP semantics, showing why it matters, an objective, an exercise, a done-when check and resource links',
+        caption: 'Roadmap steps with exercises and cited resources',
+      },
+      {
+        src: gradpathProfile,
+        width: 1600,
+        height: 1000,
+        alt: 'Your profile page with a note that it is stored only in this browser, a Fill from a resume option, a fictional sample profile and Education and Skills fields',
+        caption: 'A profile kept only in the browser (sample data)',
+      },
+    ],
+  },
   {
     slug: 'daeva-kit',
     name: 'Daeva Kit',

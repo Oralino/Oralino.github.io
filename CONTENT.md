@@ -33,6 +33,7 @@ Source folders live in `C:\Documents\Script\`.
 
 | Project | Local folder | Repo | Summary |
 |---|---|---|---|
+| GradPath AI | `../GradPathHybridRag` | https://github.com/Oralino/gradpath-ai | Adaptive RAG and LangGraph app that turns a job posting and a profile into a cited preparation roadmap for new graduates |
 | PowerTray | `../PowerTray` | https://github.com/Oralino/PowerTrayOptimizer (private, not linked) | Windows tray utility that switches to High Performance while games run and plays any game in a floating picture-in-picture window |
 | TL Stat Calculator | `../TLStatCalculator` | https://github.com/Oralino/TL-Stat-Calculator | Desktop app for Throne & Liberty combat formulas, hidden stat thresholds and gear trade-offs |
 | Simple Video Editor | `../VideoEditor` | https://github.com/Oralino/SimpleVideoEditor | Video trimming and audio mixing tool with drag-and-drop, hardware-accelerated encoding and dual-track volume controls |
@@ -230,6 +231,8 @@ In use (WebP in `src/assets/projects/<slug>/`). Every project detail page has at
   `../Cube Finder/brain/design/screenshots` except DPS, plus four in-game overlays from
   `../Cube Finder/screenshots`, sample data; the Weather page shows the owner's real city, kept by
   owner decision on 2026-11-22)
+- Provided by the owner: GradPath AI (6, from `../GradPathHybridRag/private/portfolio-screenshots`: Ask, source search,
+  a cited answer, plan progress, roadmap, profile; sample data, the signed-in banner shows only the public GitHub handle)
 - Plots: AI Game Recommender, MAGIC Gamma Classifier, LoL Win Predictor (listed above)
 - TNL API Scrapper: no image by owner decision (the tracker site needs a login to return data)
 
