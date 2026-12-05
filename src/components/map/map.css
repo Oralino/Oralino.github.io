@@ -118,7 +118,9 @@
 
 /* Click-to-move toggle, styled like the other hint items; its key cap turns red when on */
 .map-ui .hud.hint .hint-toggle {
-  padding: 0;
+  /* 3px above and below makes a 24px tap target; the negative margin keeps the bar's height */
+  padding: 3px 0;
+  margin: -3px 0;
   border: 0;
   background: none;
   color: inherit;
@@ -192,22 +194,6 @@
   50% {
     border-left-color: var(--gold);
   }
-}
-
-.map-ui .skip {
-  top: 80px;
-  left: 14px;
-  z-index: 22;
-  text-decoration: none;
-}
-
-.map-ui .skip:not(:focus) {
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  padding: 0;
-  border: 0;
 }
 
 .map-ui .dialog-back {
@@ -537,6 +523,25 @@
   bottom: 40px;
   z-index: 25;
   display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  /* Leave room for the joystick (20px + 116px) on the left */
+  max-width: calc(100vw - 176px);
+}
+
+/* Caption naming what the button opens: an opaque paper fill for legibility, but no
+   border or shadow, so it reads as the button's label rather than a second button */
+.map-ui .touch-caption {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  padding: 2px 6px;
+  pointer-events: none;
 }
 
 @media (pointer: coarse) {
@@ -547,23 +552,11 @@
     display: none;
   }
   .map-ui .touch-read.show {
-    display: inline-block;
+    display: flex;
   }
-  /* No F key on touch: the on-screen button does the interact */
-  .map-ui .hud.prompt .prompt-key {
+  /* The caption above the action button names the target on touch */
+  .map-ui .hud.prompt.show {
     display: none;
-  }
-}
-
-/* Narrow touch screens (portrait phones): the joystick and the action button
-   fill the bottom row, so the prompt moves above them and may wrap */
-@media (pointer: coarse) and (max-width: 760px) {
-  .map-ui .hud.prompt {
-    bottom: 156px;
-    width: max-content;
-    max-width: calc(100vw - 40px);
-    white-space: normal;
-    text-align: center;
   }
 }
 

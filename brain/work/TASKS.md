@@ -17,6 +17,8 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] Accessibility gaps from the map vs projects audit: 24px tap targets (map click-move toggle, header section links, folio rail, detail spec links); detail Overview/Features are `h2` on the page (`h3` in the map dialog); Pause/Play button on the tech marquee; the map's skip link is now the first tab stop
+- [x] Map touch prompt: on touch screens the dark interact box is gone (testers took it for a button); the action button keeps the verb (`VIEW`) and a plain caption above it names the target. Desktop keeps `[F] VIEW <name>`
 - [x] Pixel custom cursors (arrow, hand, I-beam, map crosshair, not-allowed) as `--cursor-*` CSS tokens with system fallbacks
 - [x] Map click-to-move (desktop toggle in the hint bar, off by default): A* grid pathfinding around the scene's own collisions (`src/map/pathfind.ts`), click a marker to walk up and open it
 - [x] Accessibility and 320px pass: featured card no longer overflows at 320px; 24px back links; WCAG AA contrast for Paper muted/red and Dark red, new `--focus` token (3:1 focus ring in Paper); skip-to-content link and focus moved to `<main>` on navigation; map h1, canvas `role=img`, a single status region for the interact prompt; MapDialog Back keeps focus in the dialog; named folio rail links and `aria-current` on section links
