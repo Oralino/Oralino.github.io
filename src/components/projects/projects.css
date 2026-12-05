@@ -37,6 +37,9 @@
 }
 
 .projects-page .topbar nav a {
+  /* 24px tap target; the negative margin keeps the bar's height */
+  padding: 3px 0;
+  margin: -3px 0;
   text-decoration: none;
   position: relative;
   color: var(--muted);
@@ -54,7 +57,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
+  bottom: -1px;
   height: 2px;
   background: var(--red);
   transform: scaleX(0);
@@ -297,6 +300,7 @@
 }
 
 .projects-page .marquee {
+  position: relative;
   margin-top: 48px;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
@@ -304,6 +308,34 @@
   color: var(--muted);
   overflow: hidden;
   white-space: nowrap;
+}
+
+.projects-page .marquee.paused .track,
+.projects-page .marquee:hover .track {
+  animation-play-state: paused;
+}
+
+/* Pause / Play for the strip, pinned to its left end over the scrolling text (the
+   folio rail covers the right edge on wide screens) */
+.projects-page .marquee-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  background: var(--bg2);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-page .marquee-toggle:hover {
+  color: var(--red);
 }
 
 .projects-page .marquee .track {
@@ -620,6 +652,9 @@
   letter-spacing: 0.12em;
   text-decoration: none;
   color: var(--muted);
+  min-height: 24px;
+  display: flex;
+  align-items: center;
   padding: 3px 6px;
   border-left: 2px solid transparent;
   transition:
@@ -1162,6 +1197,11 @@
   }
 
   .projects-page .deck-meta {
+    display: none;
+  }
+
+  /* The strip does not move, so there is nothing to pause */
+  .projects-page .marquee-toggle {
     display: none;
   }
 }

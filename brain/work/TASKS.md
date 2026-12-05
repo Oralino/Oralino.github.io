@@ -17,6 +17,7 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] Accessibility gaps from the map vs projects audit: 24px tap targets (map click-move toggle, header section links, folio rail, detail spec links); detail Overview/Features are `h2` on the page (`h3` in the map dialog); Pause/Play button on the tech marquee; the map's skip link is now the first tab stop
 - [x] Map touch prompt: on touch screens the dark interact box is gone (testers took it for a button); the action button keeps the verb (`VIEW`) and a plain caption above it names the target. Desktop keeps `[F] VIEW <name>`
 - [x] Pixel custom cursors (arrow, hand, I-beam, map crosshair, not-allowed) as `--cursor-*` CSS tokens with system fallbacks
 - [x] Map click-to-move (desktop toggle in the hint bar, off by default): A* grid pathfinding around the scene's own collisions (`src/map/pathfind.ts`), click a marker to walk up and open it

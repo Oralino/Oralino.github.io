@@ -9,6 +9,8 @@ import { repoName } from '../../lib/projects.ts'
 import type { Project } from '../../types/project.ts'
 
 const inlineLink = 'link-inline focus-ring'
+// Links in the spec list: a 24px-tall tap target
+const specLink = `${inlineLink} inline-flex min-h-6 items-center`
 
 // Gallery height caps in CSS px (brain/design/DESIGN.md -> Imagery): the first row fits a laptop viewport below
 // the header; later images never outweigh the lead.
@@ -72,7 +74,7 @@ export default function ProjectDetailContent({
           href={project.repoUrl}
           target="_blank"
           rel="noreferrer"
-          className={`font-mono text-xs break-all ${inlineLink}`}
+          className={`font-mono text-xs break-all ${specLink}`}
         >
           {repoName(project.repoUrl)}
         </a>
@@ -91,7 +93,7 @@ export default function ProjectDetailContent({
                 href={project.releaseUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={inlineLink}
+                className={specLink}
               >
                 Latest release
               </a>
@@ -101,6 +103,8 @@ export default function ProjectDetailContent({
       : []),
   ]
 
+  // Section headings sit one level below the title: h1 on the page, h2 in the map dialog
+  const SectionHeading = inModal ? 'h3' : 'h2'
   const gridColsClass = inModal ? 'md:grid-cols-12' : 'lg:grid-cols-12'
   const specStickyClass = inModal
     ? hasBody
@@ -234,12 +238,12 @@ export default function ProjectDetailContent({
                 aria-labelledby="overview-title"
                 className="flex max-w-2xl flex-col gap-4"
               >
-                <h3
+                <SectionHeading
                   id="overview-title"
                   className="border border-l-[6px] border-border-strong border-l-accent bg-surface px-4 py-2.5 text-base font-medium tracking-[0.18em] uppercase"
                 >
                   Overview
-                </h3>
+                </SectionHeading>
                 <p className="text-base leading-relaxed">{project.overview}</p>
               </section>
             )}
@@ -249,12 +253,12 @@ export default function ProjectDetailContent({
                 aria-labelledby="features-title"
                 className="flex max-w-2xl flex-col gap-4"
               >
-                <h3
+                <SectionHeading
                   id="features-title"
                   className="border border-l-[6px] border-border-strong border-l-accent bg-surface px-4 py-2.5 text-base font-medium tracking-[0.18em] uppercase"
                 >
                   Features
-                </h3>
+                </SectionHeading>
                 <ul className="flex flex-col gap-2.5">
                   {features.map((feature) => (
                     <li

@@ -5,7 +5,6 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
-import { Link } from 'react-router'
 import { projects } from '../../data/projects.ts'
 import { projectsByGroup } from '../../lib/projects.ts'
 import { buildInterior } from '../../map/interiors.ts'
@@ -783,9 +782,6 @@ export default function MapView() {
             <span>{hudInfo.count}</span>
           </small>
         </div>
-        <Link className="hud skip" to="/projects">
-          Skip the map: open the project list
-        </Link>
         <div
           className={banner.visible ? 'hud area show' : 'hud area'}
           aria-live="polite"

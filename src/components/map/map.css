@@ -118,7 +118,9 @@
 
 /* Click-to-move toggle, styled like the other hint items; its key cap turns red when on */
 .map-ui .hud.hint .hint-toggle {
-  padding: 0;
+  /* 3px above and below makes a 24px tap target; the negative margin keeps the bar's height */
+  padding: 3px 0;
+  margin: -3px 0;
   border: 0;
   background: none;
   color: inherit;
@@ -192,22 +194,6 @@
   50% {
     border-left-color: var(--gold);
   }
-}
-
-.map-ui .skip {
-  top: 80px;
-  left: 14px;
-  z-index: 22;
-  text-decoration: none;
-}
-
-.map-ui .skip:not(:focus) {
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  padding: 0;
-  border: 0;
 }
 
 .map-ui .dialog-back {

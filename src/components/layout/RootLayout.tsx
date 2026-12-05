@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import {
+  Link,
   Outlet,
   ScrollRestoration,
   useLocation,
@@ -29,7 +30,13 @@ export default function RootLayout() {
 
   return (
     <TransitionContext value={transition}>
-      {pathname !== '/' && (
+      {/* First tab stop on every route. The map is a canvas, so its skip link leads to the
+          project list, its text equivalent, instead of jumping within the page */}
+      {pathname === '/' ? (
+        <Link to="/projects" className="skip-link focus-ring">
+          Skip the map: open the project list
+        </Link>
+      ) : (
         <a href="#main" className="skip-link focus-ring">
           Skip to content
         </a>
