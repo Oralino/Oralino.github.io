@@ -51,11 +51,17 @@ function formatPrompt(marker: MapMarker): string {
   return `VIEW  ${marker.project.name.toUpperCase()}`
 }
 
-function formatTouchAction(marker: MapMarker): string {
-  if (marker.kind === 'enter') return 'ENTER'
-  if (marker.kind === 'exit') return 'EXIT'
-  if (marker.kind === 'project') return 'VIEW'
-  return 'READ'
+/* Touch screens: the action button carries the verb and a plain caption above it names
+   the target, so no separate dark box looks like a second button (used by the frame loop) */
+type TouchAction = { verb: string; name: string }
+
+function formatTouchAction(marker: MapMarker): TouchAction {
+  if (marker.kind === 'enter') return { verb: 'ENTER', name: marker.label }
+  if (marker.kind === 'exit') return { verb: 'EXIT', name: 'Central Plaza' }
+  if (marker.kind === 'project') {
+    return { verb: 'VIEW', name: marker.project.name }
+  }
+  return { verb: 'READ', name: 'Welcome' }
 }
 
 function hudForScene(
@@ -92,7 +98,7 @@ export default function MapView() {
   })
   const [fading, setFading] = useState(false)
   const [promptText, setPromptText] = useState('')
-  const [touchAction, setTouchAction] = useState('')
+  const [touchAction, setTouchAction] = useState<TouchAction | null>(null)
   const [dialogTarget, setDialogTarget] = useState<DialogTarget | null>(null)
   // Desktop click-to-move toggle (off by default, remembered per browser). The game loop
   // reads the ref so toggling never restarts the canvas effect.
@@ -649,9 +655,12 @@ export default function MapView() {
           lastPrompt = nextPrompt
           setPromptText(nextPrompt)
         }
-        const nextTouch = near ? formatTouchAction(near) : ''
-        if (nextTouch !== lastTouchAction) {
-          lastTouchAction = nextTouch
+        const nextTouch = near ? formatTouchAction(near) : null
+        const nextTouchKey = nextTouch
+          ? `${nextTouch.verb} ${nextTouch.name}`
+          : ''
+        if (nextTouchKey !== lastTouchAction) {
+          lastTouchAction = nextTouchKey
           setTouchAction(nextTouch)
         }
 
@@ -819,17 +828,25 @@ export default function MapView() {
         <div className="sr-only" role="status">
           {promptText && !dialogTarget ? promptText : ''}
         </div>
-        <button
-          type="button"
+        <div
           className={
-            touchAction && !dialogTarget
-              ? 'pbtn primary touch-read show'
-              : 'pbtn primary touch-read'
+            touchAction && !dialogTarget ? 'touch-read show' : 'touch-read'
           }
-          onClick={() => interactTriggerRef.current?.()}
         >
-          {touchAction || 'READ'}
-        </button>
+          <span className="touch-caption" aria-hidden="true">
+            {touchAction?.name}
+          </span>
+          <button
+            type="button"
+            className="pbtn primary"
+            aria-label={
+              touchAction ? `${touchAction.verb} ${touchAction.name}` : 'READ'
+            }
+            onClick={() => interactTriggerRef.current?.()}
+          >
+            {touchAction?.verb ?? 'READ'}
+          </button>
+        </div>
         <div
           ref={joyRef}
           className="joystick"
