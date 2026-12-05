@@ -34,10 +34,10 @@ const INTERIOR_IDS: readonly InteriorId[] = [
 ]
 
 function formatPrompt(marker: MapMarker): string {
-  if (marker.kind === 'welcome') return '[F] READ  WELCOME'
-  if (marker.kind === 'enter') return `[F] ENTER  ${marker.label}`
-  if (marker.kind === 'exit') return '[F] EXIT  CENTRAL PLAZA'
-  return `[F] VIEW  ${marker.project.name.toUpperCase()}`
+  if (marker.kind === 'welcome') return 'READ  WELCOME'
+  if (marker.kind === 'enter') return `ENTER  ${marker.label}`
+  if (marker.kind === 'exit') return 'EXIT  CENTRAL PLAZA'
+  return `VIEW  ${marker.project.name.toUpperCase()}`
 }
 
 function formatTouchAction(marker: MapMarker): string {
@@ -621,6 +621,7 @@ export default function MapView() {
           }
           aria-live="polite"
         >
+          {promptText && <span className="prompt-key">[F] </span>}
           {promptText}
         </div>
         <button

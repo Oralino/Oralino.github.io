@@ -502,6 +502,22 @@
   .map-ui .touch-read.show {
     display: inline-block;
   }
+  /* No F key on touch: the on-screen button does the interact */
+  .map-ui .hud.prompt .prompt-key {
+    display: none;
+  }
+}
+
+/* Narrow touch screens (portrait phones): the joystick and the action button
+   fill the bottom row, so the prompt moves above them and may wrap */
+@media (pointer: coarse) and (max-width: 760px) {
+  .map-ui .hud.prompt {
+    bottom: 156px;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 @media (max-width: 600px) {
