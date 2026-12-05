@@ -118,7 +118,11 @@ private/                         # git-ignored, never served: owner's resume and
 - Clean URLs (`/projects/<slug>`) via the 404 fallback: a small plugin in `vite.config.ts` copies
   `dist/index.html` to `dist/404.html` so GitHub Pages boots the app on deep links.
 - `.github/workflows/deploy.yml` lints, builds and deploys on push to `main`, so every push to `main`
-  goes live. (The build job skips itself if the repo is ever made private again.)
+  goes live. On pull requests into `main` it runs only lint + build (the `build` check), with no deploy.
+  (The build job skips itself if the repo is ever made private again.)
+- **Every change goes through a pull request** (owner decision, 2026-12-05): work on a branch, open a PR
+  into `main`, and merge only after the `build` check is green. Never push straight to `main`. Pushing and
+  merging still happen only when the owner asks.
 
 ## Guidelines
 

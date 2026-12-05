@@ -57,7 +57,8 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and d
 GitHub Pages. The site is served from the domain root (`base: '/'`). Links like `/projects/<slug>`
 work because the build copies `index.html` to `404.html`.
 
-Every push to `main` goes live. Pages is configured with **Settings → Pages → Source: GitHub Actions**
+Every push to `main` goes live, so changes go through a pull request: on a PR the same workflow runs
+lint and build only (the `build` check), and the PR is merged once that check is green. Pages is configured with **Settings → Pages → Source: GitHub Actions**
 and no custom domain. The build job skips itself if the repository is ever made private.
 
 ## Secrets
