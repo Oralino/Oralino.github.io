@@ -19,8 +19,9 @@
   --bg2: #22201c;
   --ink: #e2dac4;
   --muted: #9b9380;
-  --red: #c95242;
+  --red: #dd6a5a;
   --gold: #c99d4b;
+  --focus: #c99d4b;
   --line: #3a362e;
   --shade: #0e0d0b;
 }
@@ -30,9 +31,10 @@
   --bg: #e2dac4;
   --bg2: #d6ceb6;
   --ink: #26231e;
-  --muted: #655e50;
-  --red: #a63a2b;
+  --muted: #574f42;
+  --red: #933226;
   --gold: #b08538;
+  --focus: #7a5a1c;
   --line: #b4ab94;
   --shade: #26231e;
 }
@@ -74,7 +76,7 @@
 
 @utility focus-ring {
   &:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 }
@@ -84,7 +86,8 @@
 }
 
 @utility link-ghost {
-  @apply rounded-xs text-muted transition-colors duration-150 ease-out hover:text-text;
+  /* min-h-6: 24px tap target (WCAG 2.2 target size) */
+  @apply inline-flex min-h-6 items-center rounded-xs text-muted transition-colors duration-150 ease-out hover:text-text;
 }
 
 @layer base {
@@ -113,7 +116,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 
@@ -183,6 +186,32 @@
   z-index: 60;
   display: flex;
   gap: 10px;
+}
+
+/* First tab stop on non-map pages; hidden until focused (the map has its own skip link) */
+.skip-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 80;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
 }
 
 .switch {

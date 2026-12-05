@@ -32,6 +32,7 @@ export default function FolioRail({
           key={item.id}
           href={`#${item.id}`}
           title={item.label}
+          aria-label={`${item.code} ${item.label}`}
           className={activeRailId === item.id ? 'active' : undefined}
           aria-current={activeRailId === item.id ? 'location' : undefined}
           onClick={(e) => {

@@ -93,9 +93,15 @@ export default function MapDialog({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [target, handleClose])
 
+  // Move focus into the view that just rendered: opening the detail view, and also
+  // "Back" to the compact card (that button unmounts, which would drop focus to <body>
+  // and let Tab escape the modal).
+  const wasExpandedRef = useRef(false)
   useEffect(() => {
-    if (!expanded) return
-    if (dialogRef.current) dialogRef.current.scrollTop = 0
+    const wasExpanded = wasExpandedRef.current
+    wasExpandedRef.current = expanded
+    if (!expanded && !wasExpanded) return
+    if (expanded && dialogRef.current) dialogRef.current.scrollTop = 0
     closeBtnRef.current?.focus()
   }, [expanded])
 

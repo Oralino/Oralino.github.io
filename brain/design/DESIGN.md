@@ -8,7 +8,7 @@ Visual source of truth for the portfolio site. Two modes share a fixed top-right
 - **Identity**: Handle **Oralino** only, with an optional portrait (`src/assets/owner/portrait.webp`, alt `"Portrait of Oralino"`). No real name, email, phone, location, work history, or resume anywhere.
 - **Zero middle dots**: Never use middle-dot or bullet separators between inline metadata tokens (e.g. course codes and names, tech tags). Use spacing, square stamps, or separate chips.
 - **Plain, factual copy**: Section titles are plain (`Featured`, `AI`, `Game tools`, `Utilities`, `Coursework`).
-- **Accessibility and motion**: WCAG AA contrast, visible `:focus-visible` gold outline (`2px solid var(--gold)`, offset `3px`), semantic landmarks, keyboard-only skip link on the map, and `prefers-reduced-motion` support disabling grain/animations/iris/deck transforms.
+- **Accessibility and motion**: WCAG AA contrast, visible `:focus-visible` outline (`2px solid var(--focus)`, offset `3px`; gold in Dark, dark gold in Paper so it clears 3:1), semantic landmarks, keyboard-only skip link on the map, and `prefers-reduced-motion` support disabling grain/animations/iris/deck transforms.
 
 ## Palettes
 
@@ -19,9 +19,10 @@ Tokens live in `src/index.css` under `:root, [data-theme='dark']` and `[data-the
 | `--bg` | `#181714` | `#e2dac4` | Page background |
 | `--bg2` | `#22201c` | `#d6ceb6` | Surface / card background |
 | `--ink` | `#e2dac4` | `#26231e` | Primary text and strong borders |
-| `--muted` | `#9b9380` | `#655e50` | Secondary copy and muted labels |
-| `--red` | `#c95242` | `#a63a2b` | Crimson accent, course badges, markers |
-| `--gold` | `#c99d4b` | `#b08538` | Focus outlines and active highlights |
+| `--muted` | `#9b9380` | `#574f42` | Secondary copy and muted labels (4.5:1 on `--bg2`) |
+| `--red` | `#dd6a5a` | `#933226` | Crimson accent, course badges, markers (4.5:1 as small text) |
+| `--gold` | `#c99d4b` | `#b08538` | Active highlights (decorative, not text) |
+| `--focus` | `#c99d4b` | `#7a5a1c` | Focus outlines (3:1 on every surface) |
 | `--line` | `#3a362e` | `#b4ab94` | Hairline dividers and chip borders |
 | `--shade` | `#0e0d0b` | `#26231e` | Vignette, iris, and deck depth veil |
 

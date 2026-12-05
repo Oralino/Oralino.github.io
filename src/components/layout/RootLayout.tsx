@@ -16,14 +16,24 @@ export default function RootLayout() {
   const { pathname } = useLocation()
   const navigationType = useNavigationType()
 
+  // On in-app navigation: jump to the top and move focus to <main>, so keyboard and
+  // screen reader users start on the new page instead of the mode switch they clicked.
+  // The map (/) focuses its own canvas, so it is left alone.
   useEffect(() => {
-    if (navigationType !== 'POP') {
-      window.scrollTo(0, 0)
+    if (navigationType === 'POP') return
+    window.scrollTo(0, 0)
+    if (pathname !== '/') {
+      document.getElementById('main')?.focus({ preventScroll: true })
     }
   }, [navigationType, pathname])
 
   return (
     <TransitionContext value={transition}>
+      {pathname !== '/' && (
+        <a href="#main" className="skip-link focus-ring">
+          Skip to content
+        </a>
+      )}
       <div className="grain" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
       <div

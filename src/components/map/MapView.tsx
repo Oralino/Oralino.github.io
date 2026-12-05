@@ -577,7 +577,8 @@ export default function MapView() {
         <canvas
           ref={canvasRef}
           tabIndex={-1}
-          aria-label="Interactive pixel map of Oralino's projects"
+          role="img"
+          aria-label="Interactive pixel map of Oralino's projects. Use the arrow keys or WASD to walk, or use the skip link to open the project list."
         />
         <div
           className={fading ? 'map-fade on' : 'map-fade'}
@@ -586,7 +587,7 @@ export default function MapView() {
       </div>
       <div className="map-ui" data-theme="paper">
         <div className="hud title">
-          ■ ORALINO
+          <h1 className="hud-h1">■ ORALINO</h1>
           <small>
             <span>{hudInfo.area}</span>
             <span>{hudInfo.count}</span>
@@ -619,10 +620,15 @@ export default function MapView() {
           className={
             promptText && !dialogTarget ? 'hud prompt show' : 'hud prompt'
           }
-          aria-live="polite"
+          aria-hidden="true"
         >
           {promptText && <span className="prompt-key">[F] </span>}
           {promptText}
+        </div>
+        {/* One always-present live region for the interact prompt: the visual prompt is
+            display:none when hidden, which can swallow announcements */}
+        <div className="sr-only" role="status">
+          {promptText && !dialogTarget ? promptText : ''}
         </div>
         <button
           type="button"
