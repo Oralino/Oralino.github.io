@@ -125,15 +125,16 @@
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .map-ui .hud.hint .hint-toggle[aria-pressed='true'] b {
   background: var(--red);
 }
 
+/* Click-to-move on: the pixel crosshair marks where the character will walk */
 .map-stage.click-move canvas {
-  cursor: pointer;
+  cursor: var(--cursor-target);
 }
 
 .map-ui .hud.area {
@@ -294,7 +295,7 @@
   padding: 0;
   border: 0;
   border-bottom: 2px solid var(--ink);
-  cursor: zoom-in;
+  cursor: var(--cursor-pointer);
   text-align: left;
 }
 

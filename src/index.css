@@ -46,6 +46,14 @@
   --mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;
   --pixel: 'Silkscreen', 'Courier New', ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Pixel cursors (src/assets/cursors, max 32px; numbers are the hotspot). Each falls back
+     to the matching system cursor if the image can't load. */
+  --cursor-default: url('./assets/cursors/arrow.png') 2 2, auto;
+  --cursor-pointer: url('./assets/cursors/pointer.png') 10 2, pointer;
+  --cursor-text: url('./assets/cursors/text.png') 8 14, text;
+  --cursor-target: url('./assets/cursors/target.png') 14 14, crosshair;
+  --cursor-disabled: url('./assets/cursors/disabled.png') 14 14, not-allowed;
 }
 
 @theme {
@@ -111,8 +119,28 @@
 
   button {
     font: inherit;
-    cursor: pointer;
     color: inherit;
+  }
+
+  /* Cursor states: arrow by default, hand on anything clickable, I-beam over readable
+     text (but not inside a link or button, which keep the hand), not-allowed when disabled */
+  html {
+    cursor: var(--cursor-default);
+  }
+
+  :is(p, h1, h2, h3, h4, h5, h6, li, dd, dt, figcaption, blockquote, td, th),
+  :is(input, textarea, [contenteditable='true']) {
+    cursor: var(--cursor-text);
+  }
+
+  :is(a[href], button, [role='button'], summary, label[for], select),
+  :is(a[href], button, [role='button']) * {
+    cursor: var(--cursor-pointer);
+  }
+
+  :is(:disabled, [aria-disabled='true']),
+  :is(:disabled, [aria-disabled='true']) * {
+    cursor: var(--cursor-disabled);
   }
 
   :focus-visible {
