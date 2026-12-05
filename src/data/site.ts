@@ -2,8 +2,8 @@
 
 export const site = {
   name: 'Oralino',
-  // Provisional: the owner's tagline is still a TODO in CONTENT.md.
-  tagline: 'Windows utilities, game tools, ML projects and web apps.',
+  tagline:
+    'Windows utilities, game tools, machine learning and web apps. Personal projects and university coursework, with the code on GitHub.',
   url: 'https://oralino.github.io',
   githubUrl: 'https://github.com/Oralino',
 }

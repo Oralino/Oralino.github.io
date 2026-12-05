@@ -13,11 +13,12 @@
       // Set the theme before first paint to avoid a flash (see useTheme.ts).
       try {
         const stored = localStorage.getItem('theme')
-        const dark = stored
-          ? stored === 'dark'
-          : matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.classList.toggle('dark', dark)
-      } catch {}
+        const theme =
+          stored === 'paper' || stored === 'light' ? 'paper' : 'dark'
+        document.documentElement.dataset.theme = theme
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
     </script>
   </head>
   <body>

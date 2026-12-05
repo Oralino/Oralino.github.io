@@ -60,6 +60,7 @@ export const projects: Project[] = [
     slug: 'gradpath-ai',
     name: 'GradPath AI',
     category: 'personal',
+    area: 'ai',
     summary:
       'Adaptive RAG and LangGraph app that turns a job posting and a profile into a cited preparation roadmap for new graduates.',
     overview:
@@ -328,6 +329,7 @@ export const projects: Project[] = [
     slug: 'aion2-crafting-calculator',
     name: 'Aion2 Crafting Calculator',
     category: 'personal',
+    area: 'games',
     summary:
       "Windows desktop app for AION 2 that works out a craft's real cost and profit, reading market prices from the screen.",
     overview:
@@ -404,6 +406,7 @@ export const projects: Project[] = [
     slug: 'agent-progress-mod',
     name: 'Agent Progress Mod',
     category: 'personal',
+    area: 'utilities',
     summary:
       'Claude Code mod that shows a progress band and a team panel while the main session delegates work to subagents.',
     overview:
@@ -446,6 +449,7 @@ export const projects: Project[] = [
     slug: 'tl-stat-calculator',
     name: 'TL Stat Calculator',
     category: 'personal',
+    area: 'games',
     summary:
       'Desktop app for Throne & Liberty combat formulas, hidden stat thresholds and gear trade-offs.',
     overview:
@@ -475,6 +479,7 @@ export const projects: Project[] = [
     slug: 'simple-video-editor',
     name: 'Simple Video Editor',
     category: 'personal',
+    area: 'utilities',
     summary:
       'Video trimming and audio mixing tool with drag-and-drop, hardware-accelerated encoding and dual-track volume controls.',
     overview:
@@ -504,6 +509,7 @@ export const projects: Project[] = [
     slug: 'ilvl-upgrade-odds',
     name: 'iLvl Upgrade Odds',
     category: 'personal',
+    area: 'games',
     summary:
       "Desktop app showing the upgrade and failure chance for one attempt at raising an item's level.",
     overview:
@@ -533,6 +539,7 @@ export const projects: Project[] = [
     slug: 'tl-marketplace-trackers',
     name: 'TL Marketplace Trackers',
     category: 'personal',
+    area: 'games',
     summary: 'Python scrapers for the Throne & Liberty marketplace.',
     overview:
       'Python experiments for reading Throne and Liberty marketplace prices without logging into the game. Playwright loads the tracker sites in a browser and captures their JSON responses; two PyQt6 desktop apps show the prices in a filterable table, and a FastAPI version serves the same data as an API for a Node.js front end.',
@@ -558,6 +565,7 @@ export const projects: Project[] = [
     slug: 'tnl-api-scrapper',
     name: 'TNL API Scrapper',
     category: 'personal',
+    area: 'games',
     summary: 'Node.js scraper for Throne & Liberty data.',
     overview:
       "A Node.js service that keeps an up-to-date copy of Throne and Liberty potential-item prices and serves it as JSON. Playwright opens the tracker site with a saved browser session and captures the site's own API response; Express serves the cleaned-up data, refreshed every five minutes.",

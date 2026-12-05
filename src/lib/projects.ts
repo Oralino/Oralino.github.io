@@ -1,4 +1,14 @@
-import type { Project } from '../types/project.ts'
+import type { Project, ProjectGroup } from '../types/project.ts'
+
+export function projectsByGroup(
+  all: Project[],
+  group: ProjectGroup,
+): Project[] {
+  if (group === 'featured') return all.filter((p) => p.featured)
+  if (group === 'coursework')
+    return all.filter((p) => p.category === 'coursework')
+  return all.filter((p) => !p.featured && p.area === group)
+}
 
 /** "https://github.com/Oralino/PowerTrayOptimizer" → "PowerTrayOptimizer" */
 export function repoName(repoUrl: string) {

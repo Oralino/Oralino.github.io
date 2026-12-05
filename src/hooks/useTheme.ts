@@ -1,32 +1,34 @@
 import { useEffect, useState } from 'react'
 
-export type Theme = 'light' | 'dark'
-
-const query = '(prefers-color-scheme: dark)'
+export type Theme = 'dark' | 'paper'
 
 function readStored(): Theme | null {
   try {
     const value = localStorage.getItem('theme')
-    return value === 'light' || value === 'dark' ? value : null
+    if (value === 'paper' || value === 'light') return 'paper'
+    if (value === 'dark') return 'dark'
+    return null
   } catch {
     return null
   }
 }
 
-// The initial class is set by the inline script in index.html, so read it back from <html>.
+// The initial attribute is set by the inline script in index.html.
 function currentTheme(): Theme {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  return document.documentElement.dataset.theme === 'paper' ? 'paper' : 'dark'
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(currentTheme)
+  const [theme, setThemeState] = useState<Theme>(() => {
+    const stored = readStored()
+    return stored ?? currentTheme()
+  })
 
   useEffect(() => {
     const root = document.documentElement
-    if (root.classList.contains('dark') === (theme === 'dark')) return
-    // The swap is instant (DESIGN.md → Motion): suspend colour transitions for one frame.
+    if (root.dataset.theme === theme) return
     root.classList.add('theme-switching')
-    root.classList.toggle('dark', theme === 'dark')
+    root.dataset.theme = theme
     const frame = requestAnimationFrame(() =>
       root.classList.remove('theme-switching'),
     )
@@ -36,25 +38,18 @@ export function useTheme() {
     }
   }, [theme])
 
-  // Follow the OS setting until the visitor picks a theme manually.
-  useEffect(() => {
-    const media = matchMedia(query)
-    const onChange = () => {
-      if (!readStored()) setTheme(media.matches ? 'dark' : 'light')
-    }
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
-
-  function toggle() {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  function setTheme(next: Theme) {
     try {
       localStorage.setItem('theme', next)
     } catch {
-      // Storage unavailable (private mode): the choice lasts for this page view only.
+      // Storage unavailable (private mode): choice lasts for this page view only.
     }
-    setTheme(next)
+    setThemeState(next)
   }
 
-  return { theme, toggle }
+  function toggle() {
+    setTheme(theme === 'dark' ? 'paper' : 'dark')
+  }
+
+  return { theme, setTheme, toggle }
 }

@@ -1,6 +1,8 @@
 import type { CourseCode } from '../data/site.ts'
 
 export type ProjectCategory = 'personal' | 'coursework'
+export type ProjectArea = 'ai' | 'games' | 'utilities'
+export type ProjectGroup = 'featured' | ProjectArea | 'coursework'
 
 export interface ProjectImage {
   src: string
@@ -16,6 +18,8 @@ export interface Project {
   slug: string
   name: string
   category: ProjectCategory
+  /** Map and Projects-deck grouping for personal non-featured projects */
+  area?: ProjectArea
   /** McMaster course code, coursework only (e.g. "4AI3") */
   course?: CourseCode
   summary: string
