@@ -195,7 +195,7 @@ export default function ProjectDetailContent({
                       onClick={() =>
                         setLightbox({ slug: project.slug, idx: index })
                       }
-                      className="group flex w-full flex-1 cursor-zoom-in items-center overflow-hidden rounded-[2px] border border-t-[3px] border-border-strong bg-surface p-4 text-left focus-ring transition-colors duration-150 hover:border-t-accent sm:p-6"
+                      className="group flex w-full flex-1 cursor-(--cursor-pointer) items-center overflow-hidden rounded-[2px] border border-t-[3px] border-border-strong bg-surface p-4 text-left focus-ring transition-colors duration-150 hover:border-t-accent sm:p-6"
                     >
                       <img
                         src={image.src}

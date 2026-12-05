@@ -356,6 +356,39 @@ export default function MapView() {
 
     // Click-to-move (desktop, when the toggle is on): turn the click into map coordinates,
     // snap to a marker if one was clicked (walk up and open it), then path around solids.
+    // The marker (board, sign, door, portrait) drawn under a map point, if any: the box
+    // runs from the marker's top to just below its base. Shared by click and hover.
+    const markerAt = (sc: SceneData, wx: number, wy: number) => {
+      let hit: MapMarker | null = null
+      let bestD = Infinity
+      for (const m of sc.markers) {
+        const half = m.big ? 40 : 26
+        if (Math.abs(wx - m.x) > half || wy < m.top - 8 || wy > m.y + 12)
+          continue
+        const d = Math.hypot(wx - m.x, wy - (m.top + m.y) / 2)
+        if (d < bestD) {
+          bestD = d
+          hit = m
+        }
+      }
+      return hit
+    }
+
+    // Last mouse position over the canvas (CSS px), so each frame can re-test hover even
+    // when the camera moves under a still mouse; overMarker is the class currently applied.
+    const pointer = { x: 0, y: 0, inside: false }
+    let overMarker = false
+    const onCanvasPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return
+      const rect = canvas.getBoundingClientRect()
+      pointer.x = e.clientX - rect.left
+      pointer.y = e.clientY - rect.top
+      pointer.inside = true
+    }
+    const onCanvasPointerLeave = () => {
+      pointer.inside = false
+    }
+
     const onCanvasPointerDown = (e: PointerEvent) => {
       if (!clickMoveRef.current || e.button !== 0 || e.pointerType === 'touch')
         return
@@ -365,18 +398,7 @@ export default function MapView() {
       const rect = canvas.getBoundingClientRect()
       const wx = lastCamX + (e.clientX - rect.left) / scale
       const wy = lastCamY + (e.clientY - rect.top) / scale
-      let target: MapMarker | null = null
-      let bestD = Infinity
-      for (const m of sc.markers) {
-        const half = m.big ? 40 : 16
-        if (Math.abs(wx - m.x) > half || wy < m.top - 8 || wy > m.y + 12)
-          continue
-        const d = Math.hypot(wx - m.x, wy - (m.top + m.y) / 2)
-        if (d < bestD) {
-          bestD = d
-          target = m
-        }
-      }
+      const target = markerAt(sc, wx, wy)
       // preventDefault skips the browser's own focus change, so focus the canvas here:
       // otherwise a previously clicked button (the toggle) keeps Enter
       e.preventDefault()
@@ -394,6 +416,8 @@ export default function MapView() {
       stuckFor = 0
     }
     canvas.addEventListener('pointerdown', onCanvasPointerDown)
+    canvas.addEventListener('pointermove', onCanvasPointerMove)
+    canvas.addEventListener('pointerleave', onCanvasPointerLeave)
 
     let last = performance.now()
     const frame = (now: number) => {
@@ -504,6 +528,19 @@ export default function MapView() {
 
         lastCamX = camX
         lastCamY = camY
+
+        // Click-to-move hover: hand cursor over a marker, crosshair elsewhere
+        const hovering =
+          clickMoveRef.current &&
+          pointer.inside &&
+          !dialogOpenRef.current &&
+          !transitioning &&
+          markerAt(sc, camX + pointer.x / scale, camY + pointer.y / scale) !==
+            null
+        if (hovering !== overMarker) {
+          overMarker = hovering
+          canvas.classList.toggle('over-marker', hovering)
+        }
 
         vg.fillStyle = sc.bgColor
         vg.fillRect(0, 0, vw, vh)
@@ -679,6 +716,8 @@ export default function MapView() {
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', onBlur)
       canvas.removeEventListener('pointerdown', onCanvasPointerDown)
+      canvas.removeEventListener('pointermove', onCanvasPointerMove)
+      canvas.removeEventListener('pointerleave', onCanvasPointerLeave)
       reduceMotionMq.removeEventListener('change', onReduceMotionChange)
       window.clearTimeout(areaTimer)
       window.clearTimeout(fadeTimer1)
