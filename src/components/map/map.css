@@ -137,6 +137,11 @@
   cursor: var(--cursor-target);
 }
 
+/* ...and the hand over a board, sign, door or portrait (set per frame by MapView) */
+.map-stage.click-move canvas.over-marker {
+  cursor: var(--cursor-pointer);
+}
+
 .map-ui .hud.area {
   top: 80px;
   left: 50%;
