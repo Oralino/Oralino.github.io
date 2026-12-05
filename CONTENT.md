@@ -17,15 +17,17 @@ Rules:
 
 ## About
 
-The site shows **projects only**. No personal details: no real name, email, phone, location, work
-history, education details or resume. Employers get the resume through the application itself.
-The owner's resume is kept locally in the git-ignored `private/` folder as a reference; never commit,
-serve or quote personal details from it.
+The site shows **projects only** under the owner's handle. The owner's portrait (`src/assets/owner/portrait.webp`, alt `"Portrait of Oralino"`) is allowed under the handle **Oralino**, but still no personal details: no real name, email, phone, location, work history, education details or resume. Employers get the resume through the application itself. The owner's resume is kept locally in the git-ignored `private/` folder as a reference; never commit, serve or quote personal details from it.
 
 - Display name: **Oralino** (GitHub handle; confirmed by owner)
-- Tagline / one-line intro: **TODO (owner)**. Project-focused, e.g. what kinds of things Oralino builds
-  (Windows utilities, game tools, ML projects, web apps); no personal details
+- Tagline (`src/data/site.ts`, provisional): `Windows utilities, game tools, machine learning and web apps. Personal projects and university coursework, with the code on GitHub.` (**TODO (owner)**: confirm or replace if desired)
 - Links: GitHub https://github.com/Oralino (the only contact link)
+- Site grouping (5 areas across both Map buildings/plaza and Projects card-deck):
+  - **Featured** (3): Daeva Kit, PowerTray, Clipper for YouTube
+  - **AI** (1): GradPath AI
+  - **Game tools** (5): Aion2 Crafting Calculator, TL Stat Calculator, iLvl Upgrade Odds, TL Marketplace Trackers, TNL API Scrapper
+  - **Utilities** (2): Agent Progress Mod, Simple Video Editor
+  - **Coursework** (8): AI Game Recommender, MAGIC Gamma Classifier, LoL Win Predictor, Parallel Name Sort, Engine Optimizer, Steam Backlog Manager, Match Tracker, Pokédex
 
 ## Personal projects
 

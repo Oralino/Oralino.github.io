@@ -1,0 +1,535 @@
+/* Pixel map stage, tactical parchment HUD, touch controls and modal dialog */
+.map-stage[data-theme='paper'],
+.map-ui[data-theme='paper'] {
+  --bg: #e2dac4;
+  --bg2: #d2c9b0;
+  --ink: #26231e;
+  --muted: #655e50;
+  --red: #a63a2b;
+  --gold: #b08538;
+  --line: #aba28b;
+  --shade: #26231e;
+}
+
+.map-stage {
+  position: fixed;
+  inset: 0;
+  background: #26231e;
+}
+
+.map-stage canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  outline: none;
+}
+
+.map-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: #26231e;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s steps(3);
+}
+
+.map-fade.on {
+  opacity: 1;
+}
+
+.map-ui {
+  font-family: var(--mono);
+}
+
+.map-ui .hud {
+  position: fixed;
+  z-index: 20;
+  color: var(--ink);
+  background: rgba(226, 218, 196, 0.94);
+  border: 1px solid var(--ink);
+  box-shadow: 0 2px 0 rgba(38, 35, 30, 0.2);
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.map-ui .hud.title {
+  top: 14px;
+  left: 14px;
+  border-left: 6px solid var(--ink);
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.map-ui .hud.title small {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  letter-spacing: 0.08em;
+}
+
+.map-ui .hud.hint {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.map-ui .hud.hint b {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  padding: 1px 6px;
+  margin-right: 5px;
+  font-size: 11px;
+}
+
+.map-ui .hud.area {
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 280px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  padding: 10px 28px;
+  border-left: 0;
+  border-right: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  box-shadow: none;
+  background: rgba(226, 218, 196, 0.92);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.map-ui .hud.area.show {
+  opacity: 1;
+}
+
+.map-ui .hud.prompt {
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--red);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.map-ui .hud.prompt.show {
+  display: block;
+  animation: map-blink 1.2s steps(2) infinite;
+}
+
+@keyframes map-blink {
+  50% {
+    border-left-color: var(--gold);
+  }
+}
+
+.map-ui .skip {
+  top: 80px;
+  left: 14px;
+  z-index: 22;
+  text-decoration: none;
+}
+
+.map-ui .skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+}
+
+.map-ui .dialog-back {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(26, 23, 19, 0.62);
+}
+
+.map-ui .dialog {
+  position: fixed;
+  z-index: 71;
+  left: 50%;
+  top: 50%;
+  width: min(620px, calc(100% - 28px));
+  max-height: calc(100% - 40px);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--ink);
+  animation: map-dialog-in 0.18s ease both;
+}
+
+.map-ui .dialog.dialog--detail {
+  width: min(940px, calc(100% - 32px));
+  max-height: calc(100vh - 48px);
+  font-family: var(--sans);
+}
+
+.map-ui .dialog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--ink);
+}
+
+.map-ui .dialog-bar .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.map-ui .dialog-detail-body {
+  padding: 24px 28px 32px;
+}
+
+@keyframes map-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.map-ui .dialog .shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-bottom: 2px solid var(--ink);
+  background: var(--bg2);
+  overflow: hidden;
+}
+
+.map-ui .dialog .shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.25s var(--ease);
+}
+
+.map-ui .dialog button.shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.map-ui .dialog button.shot:hover img,
+.map-ui .dialog button.shot:focus-visible img {
+  transform: scale(1.03);
+}
+
+.map-ui .dialog-welcome {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 24px 48px 24px 24px;
+}
+
+.map-ui .welcome-portrait {
+  width: 176px;
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  border: 1px solid var(--ink);
+  background: var(--bg2);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.map-ui .welcome-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--line);
+}
+
+.map-ui .dialog-welcome .body {
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .map-ui .dialog-welcome {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding: 20px 20px 22px;
+  }
+
+  .map-ui .welcome-portrait {
+    width: 144px;
+  }
+}
+
+.map-ui .dialog .shot .none {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--bg) 0 6px,
+    var(--bg2) 6px 12px
+  );
+}
+
+.map-ui .dialog .body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-ui .dialog .where {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.map-ui .dialog:not(.dialog--detail) h2 {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
+.map-ui .dialog:not(.dialog--detail) p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.map-ui .dialog .stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.map-ui .dialog .stamp {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--muted);
+}
+
+.map-ui .dialog .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.map-ui .dialog .note {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-ui .pbtn {
+  display: inline-block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.map-ui .pbtn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.map-ui .pbtn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.map-ui .pbtn.primary:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--bg);
+}
+
+.map-ui .pbtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.map-ui .dialog .close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
+.map-ui .thumbs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.map-ui .thumbs button {
+  width: 54px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--bg2);
+  overflow: hidden;
+}
+
+.map-ui .thumbs button[aria-current='true'] {
+  border: 2px solid var(--red);
+}
+
+.map-ui .thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.map-ui .joystick {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 116px;
+  height: 116px;
+  border: 2px solid var(--ink);
+  background: rgba(226, 218, 196, 0.92);
+  z-index: 25;
+  display: none;
+  touch-action: none;
+}
+
+.map-ui .joystick .knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  background: var(--ink);
+  border: 2px solid var(--red);
+}
+
+.map-ui .touch-read {
+  position: fixed;
+  right: 20px;
+  bottom: 40px;
+  z-index: 25;
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .map-ui .joystick {
+    display: block;
+  }
+  .map-ui .hud.hint {
+    display: none;
+  }
+  .map-ui .touch-read.show {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-ui .dialog-bar {
+    padding: 10px 14px;
+  }
+  .map-ui .dialog-detail-body {
+    padding: 18px 16px 24px;
+  }
+  .map-ui .hud.hint {
+    gap: 10px;
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+  .map-ui .hud.title {
+    max-width: calc(100vw - 196px);
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .map-ui .hud.title small {
+    flex-wrap: wrap;
+    font-size: 10px;
+    gap: 2px 10px;
+  }
+  .map-ui .hud.area {
+    top: 96px;
+    min-width: 220px;
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+}

@@ -5,13 +5,18 @@ export interface SpecItem {
   value: ReactNode
 }
 
-/** Labelled rows: mono label + value. Shared by the hero and the project detail aside. */
+/** Labelled rows: mono label + value. Used in the project detail aside. */
 export default function SpecList({ items }: { items: SpecItem[] }) {
   return (
-    <dl className="grid grid-cols-[6rem_1fr] gap-x-4 gap-y-2">
+    <dl className="divide-y divide-border rounded-[2px] border border-t-[3px] border-border-strong bg-surface">
       {items.map(({ label, value }) => (
-        <div key={label} className="contents">
-          <dt className="pt-0.5 font-mono text-xs text-muted">{label}</dt>
+        <div
+          key={label}
+          className="grid grid-cols-[5.75rem_1fr] items-baseline gap-x-3 px-4 py-3"
+        >
+          <dt className="font-mono text-xs font-bold tracking-[0.12em] text-muted uppercase">
+            {label}
+          </dt>
           <dd className="min-w-0 text-sm text-text">{value}</dd>
         </div>
       ))}

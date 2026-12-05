@@ -19,6 +19,7 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] **Two-mode interactive map and archive redesign**: interactive overgrown-ruins pixel map at `/` (`1320 x 980` overworld, constant zoom, 4 enterable area interiors with 8-colour wall portraits, `14 x 18` wanderer + companion relic, accessible `MapDialog`), archival dossier projects showcase at `/projects` (Dark/Paper themes, Libre Franklin / Courier Prime / Silkscreen fonts, portrait cameo under handle Oralino, stacked book card-deck shuffle-swap across 5 areas, folio rail, iris wipe), restyled detail (`/projects/:slug`) and 404 (`*`) pages, and updated `DESIGN.md`, `CLAUDE.md`, `CONTENT.md`
 - [x] GradPath AI added as a personal project (public repo, 6 owner screenshots from its private/portfolio-screenshots)
 - [x] PowerTray: owner's in-game PiP shot (a game in PiP over AION 2) added as the last, full-width image
 - [x] New screenshots for PowerTray v1.5.0 (7, Open windows page left out: it shows the owner's

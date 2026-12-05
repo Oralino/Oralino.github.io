@@ -2,11 +2,13 @@ import type { ReactNode } from 'react'
 import Icon, { type IconName } from './Icon.tsx'
 
 const base =
-  'inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors duration-150 ease-out focus-ring'
+  'inline-flex h-10 items-center gap-2.5 rounded-none border px-5 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-colors duration-150 ease-out focus-ring'
 
 const variants = {
-  primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
-  secondary: 'border border-border-strong text-text hover:bg-raised',
+  primary:
+    'border-border-strong border-l-[5px] border-l-accent bg-border-strong text-bg hover:border-accent hover:bg-accent hover:text-[#e2dac4]',
+  secondary:
+    'border-border-strong border-l-[5px] border-l-border-strong bg-bg text-text hover:bg-border-strong hover:text-bg',
 }
 
 interface ButtonLinkProps {
