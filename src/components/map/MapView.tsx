@@ -11,6 +11,7 @@ import { projectsByGroup } from '../../lib/projects.ts'
 import { buildInterior } from '../../map/interiors.ts'
 import { buildOverworld } from '../../map/overworld.ts'
 import { PAL } from '../../map/palette.ts'
+import { findPath } from '../../map/pathfind.ts'
 import { drawCompanion, drawSprite } from '../../map/sprite.ts'
 import { stampPortraitThumb } from '../../map/thumbnails.ts'
 import type {
@@ -25,6 +26,16 @@ import type {
 } from '../../map/types.ts'
 import MapDialog from './MapDialog.tsx'
 import './map.css'
+
+const CLICK_MOVE_KEY = 'mapClickMove'
+
+function readClickMove(): boolean {
+  try {
+    return localStorage.getItem(CLICK_MOVE_KEY) === 'on'
+  } catch {
+    return false // storage blocked: default off
+  }
+}
 
 const INTERIOR_IDS: readonly InteriorId[] = [
   'ai',
@@ -83,6 +94,18 @@ export default function MapView() {
   const [promptText, setPromptText] = useState('')
   const [touchAction, setTouchAction] = useState('')
   const [dialogTarget, setDialogTarget] = useState<DialogTarget | null>(null)
+  // Desktop click-to-move toggle (off by default, remembered per browser). The game loop
+  // reads the ref so toggling never restarts the canvas effect.
+  const [clickMove, setClickMove] = useState(readClickMove)
+  const clickMoveRef = useRef(clickMove)
+  useEffect(() => {
+    clickMoveRef.current = clickMove
+    try {
+      localStorage.setItem(CLICK_MOVE_KEY, clickMove ? 'on' : 'off')
+    } catch {
+      // storage blocked: the toggle still works for this visit
+    }
+  }, [clickMove])
 
   const closeDialog = useCallback(() => {
     dialogOpenRef.current = false
@@ -157,6 +180,19 @@ export default function MapView() {
     let currentArea: string | null = null
     let lastPrompt = ''
     let lastTouchAction = ''
+    // Click-to-move state: waypoints still to walk, the marker to open on arrival, the
+    // camera offset of the last frame (to turn a click into map coordinates) and how long
+    // the walk has made no progress (to give up when something blocks it).
+    let path: Point[] = []
+    let pathAction: MapMarker | null = null
+    let lastCamX = 0
+    let lastCamY = 0
+    let stuckFor = 0
+    const clearPath = () => {
+      path = []
+      pathAction = null
+      stuckFor = 0
+    }
 
     const showBanner = (label: string) => {
       setBanner({ label, visible: true })
@@ -175,6 +211,7 @@ export default function MapView() {
     ) => {
       if (transitioning) return
       keys.clear()
+      clearPath()
       transitioning = true
       const swap = () => {
         activeScene = targetId
@@ -233,10 +270,12 @@ export default function MapView() {
       } else if (m.kind === 'welcome') {
         dialogOpenRef.current = true
         keys.clear()
+        clearPath()
         setDialogTarget({ kind: 'welcome' })
       } else {
         dialogOpenRef.current = true
         keys.clear()
+        clearPath()
         setDialogTarget({ kind: 'project', project: m.project })
       }
     }
@@ -315,6 +354,47 @@ export default function MapView() {
       return false
     }
 
+    // Click-to-move (desktop, when the toggle is on): turn the click into map coordinates,
+    // snap to a marker if one was clicked (walk up and open it), then path around solids.
+    const onCanvasPointerDown = (e: PointerEvent) => {
+      if (!clickMoveRef.current || e.button !== 0 || e.pointerType === 'touch')
+        return
+      if (transitioning || dialogOpenRef.current) return
+      const sc = scenes[activeScene]
+      if (!sc) return
+      const rect = canvas.getBoundingClientRect()
+      const wx = lastCamX + (e.clientX - rect.left) / scale
+      const wy = lastCamY + (e.clientY - rect.top) / scale
+      let target: MapMarker | null = null
+      let bestD = Infinity
+      for (const m of sc.markers) {
+        const half = m.big ? 40 : 16
+        if (Math.abs(wx - m.x) > half || wy < m.top - 8 || wy > m.y + 12)
+          continue
+        const d = Math.hypot(wx - m.x, wy - (m.top + m.y) / 2)
+        if (d < bestD) {
+          bestD = d
+          target = m
+        }
+      }
+      // preventDefault skips the browser's own focus change, so focus the canvas here:
+      // otherwise a previously clicked button (the toggle) keeps Enter
+      e.preventDefault()
+      canvas.focus({ preventScroll: true })
+      if (target && target === near) {
+        clearPath()
+        interact(target)
+        return
+      }
+      const dest = target ? { x: target.x, y: target.y + 4 } : { x: wx, y: wy }
+      const found = findPath(player, dest, sc.w, sc.h, blocked)
+      if (!found) return
+      path = found
+      pathAction = target
+      stuckFor = 0
+    }
+    canvas.addEventListener('pointerdown', onCanvasPointerDown)
+
     let last = performance.now()
     const frame = (now: number) => {
       if (cancelled) return
@@ -333,7 +413,33 @@ export default function MapView() {
           dx += joyVecRef.current.x
           dy += joyVecRef.current.y
         }
+        // Keyboard or joystick input always wins over a click-to-move walk.
+        let arrivedAt: MapMarker | null = null
+        if (Math.hypot(dx, dy) > 0.1) {
+          if (path.length) clearPath()
+        } else if (path.length && !dialogOpenRef.current && !transitioning) {
+          while (
+            path.length &&
+            Math.hypot(path[0].x - player.x, path[0].y - player.y) < 1.5
+          ) {
+            path.shift()
+          }
+          if (path.length) {
+            const wp = path[0]
+            const d = Math.hypot(wp.x - player.x, wp.y - player.y)
+            const step = (keys.has('shift') ? 120 : 72) * dt
+            // Unit direction, scaled down on the last step so it lands on the waypoint
+            const k = d > step ? 1 / d : 1 / step
+            dx = (wp.x - player.x) * k
+            dy = (wp.y - player.y) * k
+          } else {
+            arrivedAt = pathAction
+            clearPath()
+          }
+        }
         const len = Math.hypot(dx, dy)
+        const prevX = player.x
+        const prevY = player.y
         if (len > 0.1) {
           const sp = ((keys.has('shift') ? 120 : 72) * dt) / Math.max(1, len)
           const nx = player.x + dx * sp
@@ -349,6 +455,13 @@ export default function MapView() {
                 ? 'down'
                 : 'up'
           player.t += dt * (keys.has('shift') ? 10 : 7)
+          if (path.length) {
+            stuckFor =
+              Math.hypot(player.x - prevX, player.y - prevY) < 0.01
+                ? stuckFor + dt
+                : 0
+            if (stuckFor > 0.5) clearPath()
+          }
         } else {
           player.t = 0
         }
@@ -388,6 +501,9 @@ export default function MapView() {
           sc.h <= vh
             ? Math.round((sc.h - vh) / 2)
             : Math.round(Math.min(Math.max(cam.y - vh / 2, 0), sc.h - vh))
+
+        lastCamX = camX
+        lastCamY = camY
 
         vg.fillStyle = sc.bgColor
         vg.fillRect(0, 0, vw, vh)
@@ -453,6 +569,18 @@ export default function MapView() {
           }
         }
 
+        // Click-to-move destination: a small red X (a clicked marker shows its own arrow)
+        if (path.length && !pathAction) {
+          const end = path[path.length - 1]
+          const ex = Math.round(end.x)
+          const ey = Math.round(end.y)
+          vg.fillStyle = PAL[2]
+          for (let i = -2; i <= 2; i++) {
+            vg.fillRect(ex + i, ey + i, 1, 1)
+            vg.fillRect(ex + i, ey - i, 1, 1)
+          }
+        }
+
         drawSprite(
           vg,
           Math.round(player.x),
@@ -468,6 +596,16 @@ export default function MapView() {
           near !== null,
         )
         vg.restore()
+
+        // Open the clicked marker on arrival if it is within interact range, even when a
+        // different marker happens to be the nearest one (same range and facing rules as `near`)
+        if (
+          arrivedAt &&
+          Math.hypot(arrivedAt.x - player.x, arrivedAt.y - player.y) < 24 &&
+          !(arrivedAt.frontOnly && player.y < arrivedAt.y - 16)
+        ) {
+          interact(arrivedAt)
+        }
 
         const nextPrompt = near ? formatPrompt(near) : ''
         if (nextPrompt !== lastPrompt) {
@@ -540,6 +678,7 @@ export default function MapView() {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', onBlur)
+      canvas.removeEventListener('pointerdown', onCanvasPointerDown)
       reduceMotionMq.removeEventListener('change', onReduceMotionChange)
       window.clearTimeout(areaTimer)
       window.clearTimeout(fadeTimer1)
@@ -573,7 +712,10 @@ export default function MapView() {
 
   return (
     <>
-      <div className="map-stage" data-theme="paper">
+      <div
+        className={clickMove ? 'map-stage click-move' : 'map-stage'}
+        data-theme="paper"
+      >
         <canvas
           ref={canvasRef}
           tabIndex={-1}
@@ -615,6 +757,14 @@ export default function MapView() {
           <span>
             <b>ESC</b> close
           </span>
+          <button
+            type="button"
+            className="hint-toggle"
+            aria-pressed={clickMove}
+            onClick={() => setClickMove((v) => !v)}
+          >
+            <b>CLICK</b> move {clickMove ? 'on' : 'off'}
+          </button>
         </div>
         <div
           className={

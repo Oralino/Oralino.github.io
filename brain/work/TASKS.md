@@ -17,6 +17,7 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] Map click-to-move (desktop toggle in the hint bar, off by default): A* grid pathfinding around the scene's own collisions (`src/map/pathfind.ts`), click a marker to walk up and open it
 - [x] Accessibility and 320px pass: featured card no longer overflows at 320px; 24px back links; WCAG AA contrast for Paper muted/red and Dark red, new `--focus` token (3:1 focus ring in Paper); skip-to-content link and focus moved to `<main>` on navigation; map h1, canvas `role=img`, a single status region for the interact prompt; MapDialog Back keeps focus in the dialog; named folio rail links and `aria-current` on section links
 - [x] Social preview (`public/og-image.png`, 1200 x 630, Open Graph + Twitter tags) and `public/apple-touch-icon.png` (180 x 180), both rendered from the map engine
 - [x] Map touch controls: interact prompt moved above the joystick and action button on narrow touch screens; `[F]` hint hidden on touch

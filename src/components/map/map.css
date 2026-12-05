@@ -103,6 +103,39 @@
   font-size: 11px;
 }
 
+/* Narrow desktop windows: the hint bar (now 5 items, about 600px) wraps between items */
+@media (max-width: 760px) {
+  .map-ui .hud.hint {
+    max-width: calc(100vw - 28px);
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 6px;
+  }
+  .map-ui .hud.hint > * {
+    white-space: nowrap;
+  }
+}
+
+/* Click-to-move toggle, styled like the other hint items; its key cap turns red when on */
+.map-ui .hud.hint .hint-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.map-ui .hud.hint .hint-toggle[aria-pressed='true'] b {
+  background: var(--red);
+}
+
+.map-stage.click-move canvas {
+  cursor: pointer;
+}
+
 .map-ui .hud.area {
   top: 80px;
   left: 50%;
