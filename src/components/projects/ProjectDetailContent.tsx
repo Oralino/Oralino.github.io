@@ -10,7 +10,7 @@ import type { Project } from '../../types/project.ts'
 
 const inlineLink = 'link-inline focus-ring'
 
-// Gallery height caps in CSS px (DESIGN.md -> Imagery): the first row fits a laptop viewport below
+// Gallery height caps in CSS px (brain/design/DESIGN.md -> Imagery): the first row fits a laptop viewport below
 // the header; later images never outweigh the lead.
 const LEAD_MAX_HEIGHT = 640
 const REST_MAX_HEIGHT = 384

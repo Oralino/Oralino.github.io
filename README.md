@@ -48,8 +48,8 @@ See `CLAUDE.md` for the full folder conventions.
 
 ## Editing content
 
-Project information lives in `src/data/projects.ts`, mirrored from `CONTENT.md`. Update `CONTENT.md`
-first, then the data file. Project images go in `src/assets/projects/<slug>/`.
+Project information lives in `src/data/projects.ts`, mirrored from `brain/product/CONTENT.md`. Update
+`CONTENT.md` first, then the data file. Project images go in `src/assets/projects/<slug>/`.
 
 ## Deployment
 

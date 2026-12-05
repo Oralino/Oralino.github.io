@@ -1,4 +1,4 @@
-// Site-wide copy. Mirrors CONTENT.md → About; projects only, no personal details.
+// Site-wide copy. Mirrors brain/product/CONTENT.md → About; projects only, no personal details.
 
 export const site = {
   name: 'Oralino',

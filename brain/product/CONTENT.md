@@ -1,12 +1,12 @@
 # CONTENT.md
 
-Source of truth for **what the site says**: projects, descriptions and copy. `DESIGN.md` covers how it
+Source of truth for **what the site says**: projects, descriptions and copy. `brain/design/DESIGN.md` covers how it
 looks; `CLAUDE.md` covers how it's built. The site reads this content from `src/data/projects.ts`;
 update this file first, then mirror the change there.
 
 Currently in `src/data/projects.ts`: every project below with a **public** repo, plus PowerTray and
 Daeva Kit, which are private by the owner's choice (not open source) and listed without repo or release
-links. Private coursework is not listed yet (decision pending in `TASKS.md`).
+links. Private coursework is not listed yet (decision pending in `brain/work/TASKS.md`).
 
 Rules:
 - Pull project descriptions from each project's README and code. Never invent features, metrics or results.

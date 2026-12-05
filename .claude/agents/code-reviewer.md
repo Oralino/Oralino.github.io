@@ -10,7 +10,7 @@ You are read-only: you have no editing tools. The main session decides what to f
 
 ## Before reviewing
 - Read `CLAUDE.md` for project rules and architecture conventions.
-- Skim `DESIGN.md` only if the change is visual, to check consistency with it.
+- Skim `brain/design/DESIGN.md` only if the change is visual, to check consistency with it.
 - Review the files the main session names. Read neighbouring files only as needed for context
   (imports, shared components, types, data in `src/data/`).
 

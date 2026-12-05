@@ -18,7 +18,7 @@ interface ButtonLinkProps {
   children: ReactNode
 }
 
-/** External link styled as a button; ends with the external-arrow icon (DESIGN.md → Buttons). */
+/** External link styled as a button; ends with the external-arrow icon (brain/design/DESIGN.md → Buttons). */
 export default function ButtonLink({
   href,
   variant = 'primary',

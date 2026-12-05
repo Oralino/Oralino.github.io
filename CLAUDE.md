@@ -11,17 +11,21 @@ dedicated detail pages at `/projects/:slug` (descriptions, features, tech stack,
 to public repos and releases/downloads).
 
 **Status:** Live at https://oralino.github.io. Every project has an overview, features and images
-(except TNL API Scrapper). Current work is tracked in `TASKS.md`.
+(except TNL API Scrapper). Current work is tracked in `brain/work/TASKS.md`.
 
 ## Source-of-truth documents
+
+Only `CLAUDE.md` and `README.md` live in the root; the other project docs live in `brain/`, one folder
+per question (`design/`, `product/`, `work/`).
 
 | File | Owns | Maintained by |
 |---|---|---|
 | `CLAUDE.md` | How the site is built: stack, architecture, workflow, rules | main session |
-| `DESIGN.md` | How it looks: palettes, typography, two-mode layout, components, motion | main session / design-advisor |
-| `CONTENT.md` | What it says: bio, project list, descriptions, links, media | main session + owner input |
-| `TASKS.md` | Current, next and completed work | main session |
 | `README.md` | Developer setup: run, build, deploy | main session |
+| `brain/design/DESIGN.md` | How it looks: palettes, typography, two-mode layout, components, motion | main session / design-advisor |
+| `brain/product/CONTENT.md` | What it says: bio, project list, descriptions, links, media | main session + owner input |
+| `brain/work/TASKS.md` | Current, next and completed work | main session |
+| `brain/work/HANDOFF.md` | Session handoff notes (git-ignored, never committed) | main session |
 
 Don't duplicate information across these files; link to the owning file instead.
 
@@ -72,7 +76,7 @@ src/
 │   ├── map/                     # MapView, MapDialog, map.css
 │   ├── projects/                # ProjectsHeader, HeroCard, TechMarquee, ProjectDeck, FolioRail, ProjectsFinale, projects.css
 │   └── ui/                      # small reusable primitives (ButtonLink, CourseBadge, Icon, SpecList, TechList)
-├── data/                        # typed content (projects.ts, site.ts), mirroring CONTENT.md
+├── data/                        # typed content (projects.ts, site.ts), mirroring brain/product/CONTENT.md
 ├── types/                       # shared TypeScript types (project.ts)
 ├── assets/
 │   ├── owner/portrait.webp      # owner portrait used under the handle Oralino
@@ -125,4 +129,4 @@ private/                         # git-ignored, never served: owner's resume and
 - Never commit secrets; none of the linked projects' `config.yaml` / `.env` / `config.js` files belong here.
 - Identity and privacy: `src/assets/owner/portrait.webp` is allowed under the handle **Oralino**. Still
   no real name, email, phone, location, work history, or resume anywhere in the site or committed files
-  (see `CONTENT.md` → About).
+  (see `brain/product/CONTENT.md` → About).

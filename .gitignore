@@ -26,3 +26,6 @@ dist-ssr/
 .DS_Store
 desktop.ini
 Thumbs.db
+
+# Session handoff notes: local only, never committed
+brain/work/HANDOFF.md

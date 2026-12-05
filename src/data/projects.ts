@@ -51,7 +51,7 @@ import steamLibrary from '../assets/projects/steam-backlog-manager/library.webp'
 import marketplaceTracker from '../assets/projects/tl-marketplace-trackers/potential-tracker.webp'
 import tlStatDefVsCrit from '../assets/projects/tl-stat-calculator/def-vs-crit.webp'
 
-// Mirrors CONTENT.md. Update CONTENT.md first, then this file.
+// Mirrors brain/product/CONTENT.md. Update CONTENT.md first, then this file.
 // Private repos are listed without repo or release links (see CONTENT.md).
 
 export const projects: Project[] = [
