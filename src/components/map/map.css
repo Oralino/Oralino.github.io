@@ -544,8 +544,8 @@
   max-width: calc(100vw - 176px);
 }
 
-/* Plain caption naming what the button opens: no fill, border or shadow, so it reads
-   as the button's label rather than a second button */
+/* Caption naming what the button opens: an opaque paper fill for legibility, but no
+   border or shadow, so it reads as the button's label rather than a second button */
 .map-ui .touch-caption {
   font-family: var(--mono);
   font-size: 12px;
@@ -553,11 +553,8 @@
   color: var(--ink);
   text-align: right;
   overflow-wrap: anywhere;
-  text-shadow:
-    1px 0 var(--bg),
-    -1px 0 var(--bg),
-    0 1px var(--bg),
-    0 -1px var(--bg);
+  background: var(--bg);
+  padding: 2px 6px;
   pointer-events: none;
 }
 
