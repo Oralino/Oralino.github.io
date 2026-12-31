@@ -17,9 +17,10 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] Map popup shows every project picture whole instead of cropping it to 16:9 (all 59 checked)
 - [x] Central added as a featured project (6 README pictures) in Daeva Kit's place; Daeva Kit moved to Game
       tools, whose map room is wider for a sixth portrait. Clipper for YouTube updated for v1.1.2: new copy,
-      4 store pictures, a Firefox Add-ons link (`store`) and the CC BY credit for the video in them
+      4 store pictures (add-ons manager picture removed), a Firefox Add-ons link (`store`) and the CC BY credit for the video in them
       (`imageCredit`). Social preview re-rendered with the new plaza board
 - [x] Accessibility gaps from the map vs projects audit: 24px tap targets (map click-move toggle, header section links, folio rail, detail spec links); detail Overview/Features are `h2` on the page (`h3` in the map dialog); Pause/Play button on the tech marquee; the map's skip link is now the first tab stop
 - [x] Map touch prompt: on touch screens the dark interact box is gone (testers took it for a button); the action button keeps the verb (`VIEW`) and a plain caption above it names the target. Desktop keeps `[F] VIEW <name>`
