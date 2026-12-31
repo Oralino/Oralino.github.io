@@ -23,9 +23,9 @@ The site shows **projects only** under the owner's handle. The owner's portrait 
 - Tagline (`src/data/site.ts`, provisional): `Windows utilities, game tools, machine learning and web apps. Personal projects and university coursework, with the code on GitHub.` (**TODO (owner)**: confirm or replace if desired)
 - Links: GitHub https://github.com/Oralino (the only contact link)
 - Site grouping (5 areas across both Map buildings/plaza and Projects card-deck):
-  - **Featured** (3): Daeva Kit, PowerTray, Clipper for YouTube
+  - **Featured** (3): Central, PowerTray, Clipper for YouTube
   - **AI** (1): GradPath AI
-  - **Game tools** (5): Aion2 Crafting Calculator, TL Stat Calculator, iLvl Upgrade Odds, TL Marketplace Trackers, TNL API Scrapper
+  - **Game tools** (6): Daeva Kit, Aion2 Crafting Calculator, TL Stat Calculator, iLvl Upgrade Odds, TL Marketplace Trackers, TNL API Scrapper
   - **Utilities** (2): Agent Progress Mod, Simple Video Editor
   - **Coursework** (8): AI Game Recommender, MAGIC Gamma Classifier, LoL Win Predictor, Parallel Name Sort, Engine Optimizer, Steam Backlog Manager, Match Tracker, Pokédex
 
@@ -42,14 +42,15 @@ Source folders live in `C:\Documents\Script\`.
 | iLvl Upgrade Odds | `../iLvl Upgrade Odds` | https://github.com/Oralino/iLvl-Upgrade-Odds | Desktop app showing the upgrade and failure chance for one attempt at raising an item's level |
 | TL Marketplace Trackers | `../Python Test Scrappers` | https://github.com/Oralino/ThroneAndLibertyMarketPlaceTrackers | Python scrapers for the Throne & Liberty marketplace |
 | TNL API Scrapper | `../TNLPotentialScrapper` | https://github.com/Oralino/TNL-API-Scrapper | Node.js scraper for Throne & Liberty data |
-| Clipper for YouTube | (GitHub only) | https://github.com/Oralino/youtube-clipper | Firefox and Chrome extension that clips part of a YouTube video and saves it as an MP4 |
+| Central | `../Central Hub` | https://github.com/Oralino/Central-Hub | Windows desktop app that runs Claude, GPT, Gemini and local models as one team of coding agents, and swaps models in the middle of a chat |
+| Clipper for YouTube | `../YouTube Clipper` | https://github.com/Oralino/youtube-clipper | Firefox and Chrome extension that clips part of a YouTube video and saves it as an MP4 |
 | Aion2 Crafting Calculator | `../Aion2 Crafting Calculator` | https://github.com/Oralino/aion2-crafting-calculator | Windows desktop app for AION 2 that works out a craft's real cost and profit, reading market prices from the screen |
 | Daeva Kit | `../Cube Finder` | https://github.com/Oralino/daeva-kit (private, not linked) | Windows toolkit for AION 2 that reads the game's own network traffic for a minimap radar, ping meter, skill cooldowns and pet tracking |
 | Agent Progress Mod | `../Agent Progress Mod` | https://github.com/Oralino/agent-progress-mod | Claude Code mod that shows a progress band and a team panel while the main session delegates work to subagents |
 
 Not yet on GitHub (confirm before including): `Daily Job Search Agent`, `job_search_agent`.
 
-Featured on the home page: Daeva Kit, PowerTray, Clipper for YouTube.
+Featured on the home page: Central, PowerTray, Clipper for YouTube (owner decision, 2026-12-31: Central replaced Daeva Kit).
 
 ## Coursework (McMaster University)
 
@@ -86,6 +87,15 @@ Overview and feature list for each detail page, written from the repo's README, 
 where there was no README. Figures are the projects' own printed results. Mirrored in
 `src/data/projects.ts`.
 
+**Central**: A Windows desktop app that brings Claude Code, Codex, Antigravity, API and local models together. Give it a goal and a lead agent splits it into tasks, hands each one to the agent you chose for that kind of work, and has the result reviewed before it is merged. Every worker gets its own copy of the code, so agents never overwrite each other or your files. It uses the logins you already have, and it can be followed and answered from a phone.
+- Build jobs: a lead agent plans the work on a live task board, each worker writes in its own git worktree, and the result goes through review, QA and a pull request before it is merged
+- Swap models in the middle of a chat: the new model gets a short summary or the full history and carries on where the last one stopped
+- Chats from Claude Code, Codex, Antigravity, APIs and local models (Ollama, Strata) in one sidebar, with changes, files, a terminal and a browser beside the conversation
+- A roster that sets who leads, writes and reviews, with a model and effort level for each member
+- Usage page with how much of each plan is used, when it resets and whether you are on pace to run out, plus tokens and API costs by provider, model and chat
+- Phone version as a home-screen app over your own Tailscale network, with chats, jobs, approvals and the terminal; risky steps ask for a fingerprint or face by default
+- API keys kept in Windows Credential Manager, and self-updates that check the signature of every update
+
 **PowerTray**: A Windows utility that sits in the system tray and switches Windows to the High Performance power plan while the games you choose are running, then back to Balanced when they close. It can also play any game, launcher or open window as a floating picture-in-picture player, like a browser's pop-out video: the game keeps running at full resolution on an invisible virtual monitor while a small always-on-top window shows it live and passes your mouse and keyboard through.
 - Watches the configured game processes with psutil and switches power plans through Windows powercfg
 - Picture-in-picture for any game, launcher or open window: a live DWM thumbnail of the game, which runs on a virtual monitor from the bundled Virtual Display Driver
@@ -111,13 +121,15 @@ where there was no README. Figures are the projects' own printed results. Mirror
 - Planned crafts per tier and already-bought Splendent pieces adjust the tiers below them
 - Prices stored locally in SQLite; packaged as a Windows .exe with PyInstaller
 
-**Clipper for YouTube**: A browser extension for Firefox and Chrome that clips part of a YouTube video and saves it as an MP4 to share. It adds a Clip button to the YouTube player: set a start and end time, preview the clip, and save it at the quality you're watching. Everything happens in the browser, with no accounts or servers.
-- A Clip button in the YouTube player controls, also available from the toolbar icon
-- Start and end times typed in or taken from the current playback position
-- Preview the clip before saving
-- Records the playing video with MediaRecorder at a bitrate matched to its resolution, so the clip keeps the quality you're watching
-- Converts to MP4 in the background with Mediabunny when the browser can't record MP4 directly
+**Clipper for YouTube**: A browser extension for Firefox and Chrome that clips part of a YouTube video and saves it as an MP4 to share. It adds a Clip button to the YouTube player and to Shorts: set a start and end on a trim bar, preview the clip, pick a quality up to 4K and save it. The clip is copied from YouTube's own data instead of being recorded, so it usually takes seconds and keeps YouTube's quality. Everything happens in the browser, with no accounts or servers.
+- A Clip button in the YouTube player controls, and beside Shorts next to Share
+- A trim bar for the start and end, which can also be typed or taken from the current playback position
+- A preview inside the panel with its own position and volume sliders, while the video you're watching plays on
+- Saves at the quality you pick, up to 4K, by copying YouTube's own data; if that isn't possible, it records the clip in real time instead
+- Starts exactly at the chosen time: for H.264 and VP9, only the frames up to the next keyframe are encoded again with WebCodecs, and the rest stays an exact copy
+- Optional upscaling and sharpening with WebGL 2, to at most 4K
 - Firefox and Chrome builds from one Manifest V3 codebase, with no data collection; unit-tested with Vitest
+- Store link: Firefox Add-ons, https://addons.mozilla.org/en-US/firefox/addon/clipper-for-youtube/ (Chrome installs from the GitHub release)
 
 **Agent Progress Mod**: A Claude Code mod (`team-progress`) that shows what a session and its subagents are doing while the main session plans a task and delegates parts of it. A band above the prompt shows the current task and its progress, and a team panel lists every subagent with its model, steps, tokens, estimated cost and time. It installs with one command and needs no setup.
 - Progress band above the prompt: the task title, its tier if the session sizes tasks, the phase (Triage, Plan, Build, Review, QA, Commit), a progress bar and tasks done out of planned
@@ -221,7 +233,7 @@ Existing images that can be reused (copy into `src/assets/projects/<slug>/`, opt
 
 In use (WebP in `src/assets/projects/<slug>/`). Every project detail page has at least one image:
 - From repo READMEs: Simple Video Editor, iLvl Upgrade Odds, TL Marketplace Trackers,
-  Match Tracker (2), Clipper for YouTube (2), Aion2 Crafting Calculator, Agent Progress Mod (3: band,
+  Match Tracker (2), Aion2 Crafting Calculator, Agent Progress Mod (3: band,
   panel with agents running, agent colors)
 - Captured by running the project: Steam Backlog Manager (3, local run at 1440×900), Parallel Name Sort
   (console window), Engine Optimizer (real window with a **sample** profile; the MongoDB cluster no
@@ -235,6 +247,11 @@ In use (WebP in `src/assets/projects/<slug>/`). Every project detail page has at
   owner decision on 2026-11-22)
 - Provided by the owner: GradPath AI (6, from `../GradPathHybridRag/private/portfolio-screenshots`: Ask, source search,
   a cited answer, plan progress, roadmap, profile; sample data, the signed-in banner shows only the public GitHub handle)
+- Provided by the owner: Central (6, from `../Central Hub/brain/design/readme`; the timezone next to a
+  limit's reset time is covered in `model-switch.webp`, because the site shows no location)
+- Provided by the owner: Clipper for YouTube (5: the four store pictures from
+  `../YouTube Clipper/assets/store` plus the add-ons manager card). The video in them is by Ariel Grausbard,
+  CC BY 3.0, and must stay credited (`imageCredit` in `projects.ts`)
 - Plots: AI Game Recommender, MAGIC Gamma Classifier, LoL Win Predictor (listed above)
 - TNL API Scrapper: no image by owner decision (the tracker site needs a login to return data)
 

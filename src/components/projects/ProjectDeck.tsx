@@ -157,8 +157,8 @@ export default function ProjectDeck({
               <span className="sec-idx">03 / 05</span>
             </h2>
             <p className="sec-sub">
-              Calculators, odds and scrapers for AION 2 and Throne &amp;
-              Liberty.
+              Overlays, calculators, odds and scrapers for AION 2 and Throne
+              &amp; Liberty.
             </p>
             <div className="cards">
               {gameProjects.map((project) => (

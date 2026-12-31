@@ -17,6 +17,10 @@ Owner-only items are marked **(owner)**.
 
 ## Done
 
+- [x] Central added as a featured project (6 README pictures) in Daeva Kit's place; Daeva Kit moved to Game
+      tools, whose map room is wider for a sixth portrait. Clipper for YouTube updated for v1.1.2: new copy,
+      4 store pictures, a Firefox Add-ons link (`store`) and the CC BY credit for the video in them
+      (`imageCredit`). Social preview re-rendered with the new plaza board
 - [x] Accessibility gaps from the map vs projects audit: 24px tap targets (map click-move toggle, header section links, folio rail, detail spec links); detail Overview/Features are `h2` on the page (`h3` in the map dialog); Pause/Play button on the tech marquee; the map's skip link is now the first tab stop
 - [x] Map touch prompt: on touch screens the dark interact box is gone (testers took it for a button); the action button keeps the verb (`VIEW`) and a plain caption above it names the target. Desktop keeps `[F] VIEW <name>`
 - [x] Pixel custom cursors (arrow, hand, I-beam, map crosshair, not-allowed) as `--cursor-*` CSS tokens with system fallbacks
@@ -31,7 +35,7 @@ Owner-only items are marked **(owner)**.
       real windows) and Daeva Kit v2.0.1 (13: app pages plus in-game overlays; real city on the Weather
       page kept by owner decision); both stacks now list PyQt6 instead of Tkinter/CustomTkinter
 - [x] Agent Progress Mod added (public repo, no releases so no Download button; 3 README screenshots)
-- [x] Featured projects are now Daeva Kit, PowerTray and Clipper for YouTube
+- [x] Featured projects set to Daeva Kit, PowerTray and Clipper for YouTube
 - [x] PowerTray updated for its redesign and picture-in-picture (new copy, owner's screenshots); its repo
       is now private, so the repo and release links are gone. Daeva Kit added (private, no links,
       owner's sample-data screenshots)

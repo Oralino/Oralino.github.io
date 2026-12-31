@@ -5,8 +5,17 @@ import agentPanel from '../assets/projects/agent-progress-mod/team-panel-running
 import aiBreakdown from '../assets/projects/ai-game-recommender/breakdown-rift.webp'
 import aiWeights from '../assets/projects/ai-game-recommender/model-weights.webp'
 import aion2Calculator from '../assets/projects/aion2-crafting-calculator/calculator.webp'
+import centralJob from '../assets/projects/central/build-job.webp'
+import centralChat from '../assets/projects/central/chat.webp'
+import centralSwitch from '../assets/projects/central/model-switch.webp'
+import centralPhone from '../assets/projects/central/phone.webp'
+import centralRoster from '../assets/projects/central/roster.webp'
+import centralUsage from '../assets/projects/central/usage.webp'
 import clipperAddonsCard from '../assets/projects/clipper-for-youtube/addons-card.webp'
-import clipperPanel from '../assets/projects/clipper-for-youtube/clip-panel.webp'
+import clipperButton from '../assets/projects/clipper-for-youtube/clip-button.webp'
+import clipperCreate from '../assets/projects/clipper-for-youtube/create-clip.webp'
+import clipperQuality from '../assets/projects/clipper-for-youtube/quality-page.webp'
+import clipperUpscale from '../assets/projects/clipper-for-youtube/upscale.webp'
 import daevaHome from '../assets/projects/daeva-kit/home.webp'
 import daevaStopBar from '../assets/projects/daeva-kit/stop-bar.webp'
 import daevaPingAlert from '../assets/projects/daeva-kit/ping-alert.webp'
@@ -132,15 +141,82 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'central',
+    name: 'Central',
+    category: 'personal',
+    summary:
+      'Windows desktop app that runs Claude, GPT, Gemini and local models as one team of coding agents, and swaps models in the middle of a chat.',
+    overview:
+      'A Windows desktop app that brings Claude Code, Codex, Antigravity, API and local models together. Give it a goal and a lead agent splits it into tasks, hands each one to the agent you chose for that kind of work, and has the result reviewed before it is merged. Every worker gets its own copy of the code, so agents never overwrite each other or your files. It uses the logins you already have, and it can be followed and answered from a phone.',
+    tech: ['Tauri', 'Rust', 'React', 'TypeScript', 'Tailwind CSS', 'SQLite'],
+    repoUrl: 'https://github.com/Oralino/Central-Hub',
+    releaseUrl: 'https://github.com/Oralino/Central-Hub/releases/latest',
+    featured: true,
+    features: [
+      'Build jobs: a lead agent plans the work on a live task board, each worker writes in its own git worktree, and the result goes through review, QA and a pull request before it is merged',
+      'Swap models in the middle of a chat: the new model gets a short summary or the full history and carries on where the last one stopped',
+      'Chats from Claude Code, Codex, Antigravity, APIs and local models (Ollama, Strata) in one sidebar, with changes, files, a terminal and a browser beside the conversation',
+      'A roster that sets who leads, writes and reviews, with a model and effort level for each member',
+      'Usage page with how much of each plan is used, when it resets and whether you are on pace to run out, plus tokens and API costs by provider, model and chat',
+      'Phone version as a home-screen app over your own Tailscale network, with chats, jobs, approvals and the terminal; risky steps ask for a fingerprint or face by default',
+      'API keys kept in Windows Credential Manager, and self-updates that check the signature of every update',
+    ],
+    images: [
+      {
+        src: centralJob,
+        width: 2000,
+        height: 1120,
+        alt: 'A finished build job in Central: Merged into main, with Review approved, QA and CI passed and pull request #105 merged, and the same job with its four finished tasks on a phone in front',
+        caption:
+          'A build job that passed review, QA and CI and was merged, on the PC and on a phone',
+      },
+      {
+        src: centralChat,
+        width: 1800,
+        height: 1075,
+        alt: "Central's chat view: projects and their Claude Code, Antigravity, Codex and Hub chats in the sidebar, a Gemini agent reporting the pull request it opened, and a side panel with Overview, Changes, Files, Terminal and Browser",
+        caption: 'Chats from every tool in one sidebar',
+      },
+      {
+        src: centralSwitch,
+        width: 1880,
+        height: 1180,
+        alt: 'Left: a chat where Opus reaches its 5-hour limit, a handoff of 897 tokens goes to Gemini Neon and it finishes the work. Right: the model menu with Claude Code, Antigravity and Codex models, effort levels, and Handoff or Full history to carry the chat over',
+        caption: 'Swapping models in the middle of a chat',
+      },
+      {
+        src: centralRoster,
+        width: 1800,
+        height: 744,
+        alt: 'Roster page with four members that can help in chats: Gemini Coder, QA and Reviewer, Local light coder and Sonnet Coder, each with a role, model, effort level and the quota left, and a build job lead on Opus',
+        caption: 'The roster: who leads, writes and reviews',
+      },
+      {
+        src: centralUsage,
+        width: 1800,
+        height: 494,
+        alt: 'Usage page warning that Codex is close to its limit, with the 5-hour and weekly windows of Claude Code, Antigravity and Codex as bars with the share used and the reset time',
+        caption: 'Plan limits and when they reset',
+      },
+      {
+        src: centralPhone,
+        width: 1640,
+        height: 1070,
+        alt: 'Central on a phone, three screens: the chat list by project, a finished build job with four tasks, and the roster',
+        caption: 'The phone version: chats, a build job and the roster',
+      },
+    ],
+  },
+  {
     slug: 'daeva-kit',
     name: 'Daeva Kit',
     category: 'personal',
+    area: 'games',
     summary:
       "Windows toolkit for AION 2 that reads the game's own network traffic for a minimap radar, ping meter, skill cooldowns and pet tracking.",
     overview:
       "A Windows toolkit for AION 2: one tray app with a page per tool. It reads the game client's own network traffic and the screen, then draws click-through overlays over the game: a radar that marks nearby cubes on the minimap with their distance and direction, markers on the world map, a ping meter with lag alerts, skill cooldown and buff icons, and a panel for the pet souls you're farming. It never sends or changes packets, touches the game's memory or automates input.",
     tech: ['Python', 'Scapy', 'Npcap', 'NumPy', 'mss', 'PyQt6', 'PyInstaller'],
-    featured: true,
     features: [
       "Read-only packet capture with Scapy and Npcap, decoding the game's LZ4-compressed messages; works through ping boosters like ExitLag via loopback capture",
       'Minimap radar for cubes and enemy kisks with distance rings, a line to the nearest cube and toasts; finds the minimap on screen by itself and learns new spawn types from clips you mark in game',
@@ -372,26 +448,60 @@ export const projects: Project[] = [
     summary:
       'Firefox and Chrome extension that clips part of a YouTube video and saves it as an MP4.',
     overview:
-      "A browser extension for Firefox and Chrome that clips part of a YouTube video and saves it as an MP4 to share. It adds a Clip button to the YouTube player: set a start and end time, preview the clip, and save it at the quality you're watching. Everything happens in the browser, with no accounts or servers.",
-    tech: ['TypeScript', 'React', 'WXT', 'Mediabunny', 'Vitest'],
+      "A browser extension for Firefox and Chrome that clips part of a YouTube video and saves it as an MP4 to share. It adds a Clip button to the YouTube player and to Shorts: set a start and end on a trim bar, preview the clip, pick a quality up to 4K and save it. The clip is copied from YouTube's own data instead of being recorded, so it usually takes seconds and keeps YouTube's quality. Everything happens in the browser, with no accounts or servers.",
+    tech: [
+      'TypeScript',
+      'React',
+      'WXT',
+      'Mediabunny',
+      'WebCodecs',
+      'WebGL',
+      'Vitest',
+    ],
     repoUrl: 'https://github.com/Oralino/youtube-clipper',
     releaseUrl: 'https://github.com/Oralino/youtube-clipper/releases/latest',
+    store: {
+      label: 'Firefox Add-ons',
+      url: 'https://addons.mozilla.org/en-US/firefox/addon/clipper-for-youtube/',
+    },
     featured: true,
     features: [
-      'A Clip button in the YouTube player controls, also available from the toolbar icon',
-      'Start and end times typed in or taken from the current playback position',
-      'Preview the clip before saving',
-      "Records the playing video with MediaRecorder at a bitrate matched to its resolution, so the clip keeps the quality you're watching",
-      "Converts to MP4 in the background with Mediabunny when the browser can't record MP4 directly",
+      'A Clip button in the YouTube player controls, and beside Shorts next to Share',
+      'A trim bar for the start and end, which can also be typed or taken from the current playback position',
+      "A preview inside the panel with its own position and volume sliders, while the video you're watching plays on",
+      "Saves at the quality you pick, up to 4K, by copying YouTube's own data; if that isn't possible, it records the clip in real time instead",
+      'Starts exactly at the chosen time: for H.264 and VP9, only the frames up to the next keyframe are encoded again with WebCodecs, and the rest stays an exact copy',
+      'Optional upscaling and sharpening with WebGL 2, to at most 4K',
       'Firefox and Chrome builds from one Manifest V3 codebase, with no data collection; unit-tested with Vitest',
     ],
     images: [
       {
-        src: clipperPanel,
-        width: 446,
-        height: 520,
-        alt: 'The Create clip panel over a YouTube video: Start 0:10 and End 0:21 with Use current time buttons, an optional file name, and Preview and Save video buttons',
-        caption: 'Setting the start and end of a clip',
+        src: clipperCreate,
+        width: 1280,
+        height: 800,
+        alt: 'The Create clip panel: a preview of the clip with position and volume sliders, a trim bar from 3:09 to 3:24, rows for Quality, Upscale and File name, and a Save video button',
+        caption: 'Setting the start and end of a clip and previewing it',
+      },
+      {
+        src: clipperButton,
+        width: 1280,
+        height: 800,
+        alt: "The Clip button, circled, in YouTube's player controls",
+        caption: 'The Clip button in the YouTube player',
+      },
+      {
+        src: clipperQuality,
+        width: 1280,
+        height: 800,
+        alt: 'The Quality page of the panel, with Same as player (1080p60) picked and every size from 2160p60 to 144p',
+        caption: 'Picking the quality, up to 4K',
+      },
+      {
+        src: clipperUpscale,
+        width: 1280,
+        height: 800,
+        alt: 'The panel while a clip is upscaled to 2160p, at 56 percent, with a Stop saving button',
+        caption: 'Upscaling a clip',
       },
       {
         src: clipperAddonsCard,
@@ -401,6 +511,13 @@ export const projects: Project[] = [
         caption: "Installed in Firefox's add-ons manager",
       },
     ],
+    imageCredit: {
+      title: 'True 4K HDR: Paint That Pours Itself, Shot in Macro',
+      url: 'https://www.youtube.com/watch?v=ZGWZAU4VAFs',
+      author: 'Ariel Grausbard',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    },
   },
   {
     slug: 'agent-progress-mod',

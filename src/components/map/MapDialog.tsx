@@ -296,6 +296,16 @@ export default function MapDialog({
             >
               Project page
             </button>
+            {project.store && (
+              <a
+                className="pbtn"
+                href={project.store.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.store.label}
+              </a>
+            )}
             {project.releaseUrl && (
               <a
                 className="pbtn"
