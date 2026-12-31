@@ -22,7 +22,7 @@ interface RoomConfig {
 
 const ROOMS: Record<InteriorId, RoomConfig> = {
   ai: { title: 'AI', w: 280, h: 218, floor: 'stone', wallH: 100 },
-  games: { title: 'GAME TOOLS', w: 388, h: 224, floor: 'planks', wallH: 100 },
+  games: { title: 'GAME TOOLS', w: 454, h: 224, floor: 'planks', wallH: 100 },
   utilities: { title: 'UTILITIES', w: 296, h: 218, floor: 'stone', wallH: 100 },
   coursework: {
     title: 'COURSEWORK',

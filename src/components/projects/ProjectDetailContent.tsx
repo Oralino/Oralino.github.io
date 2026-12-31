@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ButtonLink from '../ui/ButtonLink.tsx'
 import CourseBadge from '../ui/CourseBadge.tsx'
+import type { IconName } from '../ui/Icon.tsx'
 import ImageLightbox from '../ui/ImageLightbox.tsx'
 import SpecList, { type SpecItem } from '../ui/SpecList.tsx'
 import TechList from '../ui/TechList.tsx'
@@ -84,6 +85,23 @@ export default function ProjectDetailContent({
         </span>
       ),
     },
+    ...(project.store
+      ? [
+          {
+            label: 'store',
+            value: (
+              <a
+                href={project.store.url}
+                target="_blank"
+                rel="noreferrer"
+                className={specLink}
+              >
+                {project.store.label}
+              </a>
+            ),
+          },
+        ]
+      : []),
     ...(project.releaseUrl
       ? [
           {
@@ -102,6 +120,27 @@ export default function ProjectDetailContent({
         ]
       : []),
   ]
+
+  // Header buttons, most direct way to get the project first; only the first one is primary
+  const actions: { label: string; href: string; icon: IconName }[] = []
+  if (project.store)
+    actions.push({
+      label: `Get it from ${project.store.label}`,
+      href: project.store.url,
+      icon: 'download',
+    })
+  if (project.releaseUrl)
+    actions.push({
+      label: 'Download latest release',
+      href: project.releaseUrl,
+      icon: 'download',
+    })
+  if (project.repoUrl)
+    actions.push({
+      label: 'View repository',
+      href: project.repoUrl,
+      icon: 'github',
+    })
 
   // Section headings sit one level below the title: h1 on the page, h2 in the map dialog
   const SectionHeading = inModal ? 'h3' : 'h2'
@@ -153,28 +192,16 @@ export default function ProjectDetailContent({
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
-          {project.releaseUrl ? (
-            <>
-              <ButtonLink href={project.releaseUrl} icon="download">
-                Download latest release
-              </ButtonLink>
-              {project.repoUrl && (
-                <ButtonLink
-                  href={project.repoUrl}
-                  variant="secondary"
-                  icon="github"
-                >
-                  View repository
-                </ButtonLink>
-              )}
-            </>
-          ) : (
-            project.repoUrl && (
-              <ButtonLink href={project.repoUrl} icon="github">
-                View repository
-              </ButtonLink>
-            )
-          )}
+          {actions.map((action, i) => (
+            <ButtonLink
+              key={action.href}
+              href={action.href}
+              icon={action.icon}
+              variant={i === 0 ? 'primary' : 'secondary'}
+            >
+              {action.label}
+            </ButtonLink>
+          ))}
         </div>
       </div>
 
@@ -231,6 +258,29 @@ export default function ProjectDetailContent({
                   </figure>
                 ))}
               </div>
+            )}
+
+            {project.imageCredit && (
+              <p className="-mt-6 text-xs leading-relaxed text-muted">
+                Video in the pictures:{' '}
+                <a
+                  href={project.imageCredit.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={inlineLink}
+                >
+                  {project.imageCredit.title}
+                </a>{' '}
+                by {project.imageCredit.author},{' '}
+                <a
+                  href={project.imageCredit.licenseUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={inlineLink}
+                >
+                  {project.imageCredit.license}
+                </a>
+              </p>
             )}
 
             {project.overview && (

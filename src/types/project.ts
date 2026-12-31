@@ -13,6 +13,15 @@ export interface ProjectImage {
   caption?: string
 }
 
+/** Attribution for third-party material visible in a project's images (e.g. a CC BY video) */
+export interface ImageCredit {
+  title: string
+  url: string
+  author: string
+  license: string
+  licenseUrl: string
+}
+
 export interface Project {
   /** URL segment: /projects/:slug */
   slug: string
@@ -30,8 +39,12 @@ export interface Project {
   repoUrl?: string
   /** Latest GitHub release with downloadable builds */
   releaseUrl?: string
+  /** Official store listing, shown before the release download (e.g. "Firefox Add-ons") */
+  store?: { label: string; url: string }
   /** Shown in "Selected work" on the home page instead of its regular section */
   featured?: boolean
   features?: string[]
   images?: ProjectImage[]
+  /** Shown under the gallery */
+  imageCredit?: ImageCredit
 }
