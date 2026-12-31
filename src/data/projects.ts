@@ -11,7 +11,6 @@ import centralSwitch from '../assets/projects/central/model-switch.webp'
 import centralPhone from '../assets/projects/central/phone.webp'
 import centralRoster from '../assets/projects/central/roster.webp'
 import centralUsage from '../assets/projects/central/usage.webp'
-import clipperAddonsCard from '../assets/projects/clipper-for-youtube/addons-card.webp'
 import clipperButton from '../assets/projects/clipper-for-youtube/clip-button.webp'
 import clipperCreate from '../assets/projects/clipper-for-youtube/create-clip.webp'
 import clipperQuality from '../assets/projects/clipper-for-youtube/quality-page.webp'
@@ -502,13 +501,6 @@ export const projects: Project[] = [
         height: 800,
         alt: 'The panel while a clip is upscaled to 2160p, at 56 percent, with a Stop saving button',
         caption: 'Upscaling a clip',
-      },
-      {
-        src: clipperAddonsCard,
-        width: 828,
-        height: 72,
-        alt: "Clipper for YouTube in Firefox's add-ons manager, switched on",
-        caption: "Installed in Firefox's add-ons manager",
       },
     ],
     imageCredit: {

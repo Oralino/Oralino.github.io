@@ -249,8 +249,8 @@ In use (WebP in `src/assets/projects/<slug>/`). Every project detail page has at
   a cited answer, plan progress, roadmap, profile; sample data, the signed-in banner shows only the public GitHub handle)
 - Provided by the owner: Central (6, from `../Central Hub/brain/design/readme`; the timezone next to a
   limit's reset time is covered in `model-switch.webp`, because the site shows no location)
-- Provided by the owner: Clipper for YouTube (5: the four store pictures from
-  `../YouTube Clipper/assets/store` plus the add-ons manager card). The video in them is by Ariel Grausbard,
+- Provided by the owner: Clipper for YouTube (4: the store pictures from
+  `../YouTube Clipper/assets/store`; the add-ons manager card was removed by owner decision, 2026-12-31). The video in them is by Ariel Grausbard,
   CC BY 3.0, and must stay credited (`imageCredit` in `projects.ts`)
 - Plots: AI Game Recommender, MAGIC Gamma Classifier, LoL Win Predictor (listed above)
 - TNL API Scrapper: no image by owner decision (the tracker site needs a login to return data)
